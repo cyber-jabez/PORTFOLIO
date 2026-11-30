@@ -2114,6 +2114,16 @@ footer {
   margin: 0 0 clamp(16px, 2vh, 28px) 0;
   user-select: none;
   padding: 0 clamp(16px, 2.5vw, 40px) clamp(20px, 3vh, 40px);
+  filter: drop-shadow(0 8px 34px rgba(232, 39, 26, 0.72)) drop-shadow(0 0 18px rgba(255, 107, 85, 0.45));
+  transition: filter 0.4s ease;
+}
+
+[data-theme="light"] .giant-name-wrapper {
+  filter: drop-shadow(0 10px 28px rgba(232, 39, 26, 0.42)) drop-shadow(0 4px 16px rgba(12, 13, 17, 0.28));
+}
+
+[data-theme="purple"] .giant-name-wrapper {
+  filter: drop-shadow(0 6px 28px rgba(168, 85, 247, 0.55)) drop-shadow(0 0 16px rgba(192, 132, 252, 0.3));
 }
 
 .giant-name-line {
@@ -2123,9 +2133,12 @@ footer {
   align-items: center;
   overflow: visible;
   padding-bottom: clamp(12px, 2vw, 24px);
+  position: relative;
 }
 
 .giant-name {
+  position: relative;
+  z-index: 1;
   font-family: var(--sans);
   font-weight: 900;
   font-size: clamp(2.8rem, 8.8vw, 11rem);
@@ -2139,6 +2152,85 @@ footer {
   padding: 10px 0 clamp(16px, 2vw, 28px) 0;
   width: 100%;
   justify-content: center;
+  will-change: transform, opacity, filter;
+}
+
+/* ============ Cinematic Video Typography Mask (Footer Centerpiece) ============ */
+.giant-name-video-wrap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2;
+  opacity: 0;
+  visibility: hidden;
+  background: transparent;
+  -webkit-mask: url(#giantNameVideoMask);
+  mask: url(#giantNameVideoMask);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  will-change: opacity;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.giant-name-video-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(135deg, #1c0505 0%, #570d08 28%, #99110b 52%, #E8271A 78%, #ff6b55 100%);
+  mix-blend-mode: color;
+  opacity: 0.92;
+  z-index: 1;
+}
+
+[data-theme="light"] .giant-name-video-wrap::after {
+  background: linear-gradient(135deg, #FFF0E6 0%, #FFB885 32%, #FF6B35 68%, #E8271A 100%);
+  mix-blend-mode: color;
+  opacity: 0.85;
+}
+
+[data-theme="purple"] .giant-name-video-wrap::after {
+  background: linear-gradient(135deg, rgba(7, 0, 14, 0.25) 0%, rgba(168, 85, 247, 0.28) 60%, rgba(233, 213, 255, 0.22) 100%);
+  mix-blend-mode: soft-light;
+  opacity: 1;
+}
+
+.giant-name-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: transparent;
+  will-change: transform, filter;
+  display: block;
+  filter: invert(1) contrast(1.45) brightness(0.82) saturate(0.15);
+  transition: filter 0.4s ease;
+}
+
+[data-theme="light"] .giant-name-video {
+  filter: contrast(1.25) brightness(1.06) saturate(0.15);
+}
+
+[data-theme="purple"] .giant-name-video {
+  filter: contrast(1.16) saturate(1.15) brightness(0.98);
+}
+
+.giant-name-mask-svg {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .giant-name-video-wrap {
+    display: none !important;
+  }
 }
 
 .giant-name-row {

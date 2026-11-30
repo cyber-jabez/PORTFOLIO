@@ -1055,44 +1055,353 @@ function initModernFooter() {
     });
   }
 
-  // 3. GSAP ScrollTrigger Entrance Animation for Giant Name
-  const chars = footer.querySelectorAll('.giant-name .char');
-  const giantTrack = document.getElementById('giantNameTrack') || document.getElementById('giantNameWrapper');
+  // 3. Cinematic Video-Masked Giant Name Typography & ScrollTrigger
+  initCinematicFooterTypography(footer);
+}
 
-  if (chars.length && giantTrack) {
-    if (!reduceMotion) {
-      gsap.set(chars, {
-        yPercent: 110,
-        rotateX: 20,
-        transformOrigin: '50% 100%',
-        opacity: 0.1
+/**
+ * Cinematic Video-Masked Footer Typography
+ * Renders theme-specific video inside `#giantName` using an exact SVG text mask,
+ * driven by a bidirectional GSAP ScrollTrigger entrance/exit timeline synced with Lenis.
+ */
+function initCinematicFooterTypography(footer) {
+  const giantWrapper = document.getElementById('giantNameWrapper');
+  const giantTrack = document.getElementById('giantNameTrack');
+  const giantName = document.getElementById('giantName');
+  if (!giantWrapper || !giantTrack || !giantName) return;
+
+  // Prevent duplicate initialization
+  if (giantTrack.dataset.cinematicInit === 'true') return;
+  giantTrack.dataset.cinematicInit = 'true';
+
+  const THEME_VIDEOS = {
+    dark: 'assets/cinematic/light.mp4',
+    light: 'assets/cinematic/light.mp4',
+    purple: 'assets/cinematic/purple.mp4'
+  };
+
+  function getActiveTheme() {
+    return document.documentElement.getAttribute('data-theme') || 'dark';
+  }
+
+  function getVideoSrc(theme) {
+    return THEME_VIDEOS[theme] || THEME_VIDEOS.dark;
+  }
+
+  // Ensure video overlay & SVG mask containers exist (single video element only)
+  let videoWrap = document.getElementById('giantNameVideoWrap');
+  let videoEl = document.getElementById('giantNameVideo');
+  let maskSvg = document.getElementById('giantNameMaskSvg');
+  let maskEl = document.getElementById('giantNameVideoMask');
+
+  if (!videoWrap) {
+    videoWrap = document.createElement('div');
+    videoWrap.id = 'giantNameVideoWrap';
+    videoWrap.className = 'giant-name-video-wrap';
+    videoWrap.setAttribute('aria-hidden', 'true');
+
+    videoEl = document.createElement('video');
+    videoEl.id = 'giantNameVideo';
+    videoEl.className = 'giant-name-video';
+    videoEl.muted = true;
+    videoEl.playsInline = true;
+    videoEl.loop = true;
+    videoEl.autoplay = true;
+    videoEl.preload = 'none';
+    videoEl.poster = 'assets/cinematic/poster.webp';
+
+    maskSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    maskSvg.id = 'giantNameMaskSvg';
+    maskSvg.setAttribute('class', 'giant-name-mask-svg');
+    maskSvg.setAttribute('aria-hidden', 'true');
+    maskSvg.setAttribute('width', '0');
+    maskSvg.setAttribute('height', '0');
+    maskSvg.innerHTML = '<defs><mask id="giantNameVideoMask" maskUnits="userSpaceOnUse"></mask></defs>';
+
+    videoWrap.appendChild(videoEl);
+    videoWrap.appendChild(maskSvg);
+    giantTrack.appendChild(videoWrap);
+    maskEl = document.getElementById('giantNameVideoMask');
+  }
+
+  // Reduced motion or Save-Data fallback: static gradient typography without scroll/video motion
+  const saveData = navigator.connection && navigator.connection.saveData;
+  if (reduceMotion || saveData) {
+    videoWrap.style.display = 'none';
+    gsap.set(giantTrack, { opacity: 1, yPercent: 0, filter: 'none' });
+    return;
+  }
+
+  let isFooterVisible = false;
+  let currentTheme = getActiveTheme();
+  let hasLoadedInitialSrc = false;
+
+  // Measure exact baseline of each .char and sync SVG <mask> text geometry
+  function updateMaskPositions() {
+    if (!maskEl || !giantTrack || !giantName) return;
+    const trackRect = giantTrack.getBoundingClientRect();
+    if (trackRect.width <= 0 || trackRect.height <= 0) return;
+
+    // Oversize mask bounds to eliminate any subpixel rectangular edge bleed during scroll/transform
+    maskEl.setAttribute('x', '-50');
+    maskEl.setAttribute('y', '-50');
+    maskEl.setAttribute('width', String(trackRect.width + 100));
+    maskEl.setAttribute('height', String(trackRect.height + 100));
+
+    const chars = giantName.querySelectorAll('.char');
+    let textMarkup = `<rect x="-50" y="-50" width="${trackRect.width + 100}" height="${trackRect.height + 100}" fill="black" />`;
+
+    chars.forEach((ch) => {
+      const bSpan = document.createElement('span');
+      bSpan.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline;';
+      ch.appendChild(bSpan);
+      const bRect = bSpan.getBoundingClientRect();
+      bSpan.remove();
+
+      const chRect = ch.getBoundingClientRect();
+      const x = chRect.left - trackRect.left;
+      const y = bRect.bottom - trackRect.top;
+      const style = window.getComputedStyle(ch);
+
+      const safeChar = ch.textContent
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+
+      textMarkup += `<text x="${x}" y="${y}" fill="white" font-family="${style.fontFamily.replace(/"/g, "'")}" font-weight="${style.fontWeight}" font-size="${style.fontSize}" letter-spacing="${style.letterSpacing}">${safeChar}</text>`;
+    });
+
+    maskEl.innerHTML = textMarkup;
+    videoWrap.style.visibility = 'visible';
+  }
+
+  function ensureVideoSource(theme) {
+    const targetSrc = getVideoSrc(theme);
+    const currentSrcAttr = videoEl.getAttribute('src');
+    if (currentSrcAttr !== targetSrc) {
+      videoEl.setAttribute('src', targetSrc);
+      videoEl.load();
+    }
+    hasLoadedInitialSrc = true;
+  }
+
+  function playVideoSafely() {
+    if (!videoEl) return;
+    if (!hasLoadedInitialSrc) {
+      ensureVideoSource(currentTheme);
+    }
+    const playPromise = videoEl.play();
+    if (playPromise !== undefined) {
+      playPromise.catch((err) => {
+        if (err && err.name === 'AbortError') return;
+        // Autoplay restricted: graceful fallback to static gradient
+        videoWrap.style.opacity = '0';
+        gsap.set(giantName, { opacity: 1 });
       });
+    }
+  }
 
-      ScrollTrigger.create({
-        trigger: giantTrack,
-        start: 'top 90%',
-        once: true,
-        onEnter: () => {
-          gsap.to(chars, {
-            yPercent: 0,
-            rotateX: 0,
-            opacity: 1,
-            duration: 0.95,
-            stagger: {
-              each: 0.022,
-              from: 'start'
-            },
-            ease: 'power4.out',
-            onComplete: () => {
-              gsap.set(chars, { clearProps: 'transform,opacity' });
-            }
-          });
+  function pauseVideoSafely() {
+    if (videoEl && !videoEl.paused) {
+      videoEl.pause();
+    }
+  }
+
+  function handleThemeSwitch(newTheme) {
+    const resolvedTheme = newTheme || getActiveTheme();
+    if (resolvedTheme === currentTheme && hasLoadedInitialSrc) return;
+    currentTheme = resolvedTheme;
+
+    const targetSrc = getVideoSrc(resolvedTheme);
+    if (!hasLoadedInitialSrc && !isFooterVisible) {
+      // Defer network load until footer approaches viewport
+      return;
+    }
+
+    // If the target video file is already loaded (e.g. dark <-> light sharing light.mp4), keep playing seamlessly
+    if (videoEl.getAttribute('src') === targetSrc) {
+      if (isFooterVisible) playVideoSafely();
+      return;
+    }
+
+    const onReady = () => {
+      videoEl.removeEventListener('canplay', onReady);
+      if (isFooterVisible) {
+        playVideoSafely();
+        gsap.to(videoWrap, { opacity: 1, duration: 0.35, ease: 'power2.out', overwrite: 'auto' });
+      }
+    };
+
+    if (isFooterVisible) {
+      gsap.to(videoWrap, {
+        opacity: 0.2,
+        duration: 0.18,
+        ease: 'power1.out',
+        onComplete: () => {
+          videoEl.addEventListener('canplay', onReady, { once: true });
+          videoEl.setAttribute('src', targetSrc);
+          videoEl.load();
+          playVideoSafely();
         }
       });
     } else {
-      gsap.set(chars, { opacity: 1, yPercent: 0 });
+      videoEl.setAttribute('src', targetSrc);
+      videoEl.load();
     }
   }
+
+  // Handle video decoding/network failure gracefully
+  const onVideoError = () => {
+    gsap.to(videoWrap, { opacity: 0, duration: 0.25 });
+  };
+  videoEl.addEventListener('error', onVideoError);
+
+  // Listen to existing themechange event from theme.js / terminal.js
+  const onThemeChange = (e) => {
+    const nextTheme = e.detail && e.detail.theme ? e.detail.theme : getActiveTheme();
+    handleThemeSwitch(nextTheme);
+  };
+  window.addEventListener('themechange', onThemeChange);
+
+  // Initial mask measurement (and re-sync once web fonts finish loading)
+  updateMaskPositions();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      updateMaskPositions();
+      if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+    });
+  }
+
+  // Responsive mask recalculation
+  let resizeRaf = null;
+  let resizeObserver = null;
+  if (typeof ResizeObserver !== 'undefined') {
+    resizeObserver = new ResizeObserver(() => {
+      if (resizeRaf) cancelAnimationFrame(resizeRaf);
+      resizeRaf = requestAnimationFrame(() => {
+        updateMaskPositions();
+        if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+      });
+    });
+    resizeObserver.observe(giantTrack);
+  }
+
+  // IntersectionObserver to guarantee video pauses outside viewport
+  let io = null;
+  if (typeof IntersectionObserver !== 'undefined') {
+    io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          isFooterVisible = entry.isIntersecting;
+          if (entry.isIntersecting) {
+            playVideoSafely();
+          } else {
+            pauseVideoSafely();
+          }
+        });
+      },
+      { rootMargin: '120px 0px 120px 0px', threshold: 0.01 }
+    );
+    io.observe(giantWrapper);
+  }
+
+  // Bidirectional Scroll-Driven Entrance & Exit Timeline via GSAP + ScrollTrigger
+  const isSmallMobile = window.innerWidth <= 640;
+  const ctx = gsap.context(() => {
+    gsap.set(giantTrack, {
+      yPercent: 20,
+      opacity: 0,
+      filter: isSmallMobile ? 'none' : 'blur(10px)'
+    });
+
+    gsap.set(giantName, {
+      opacity: 1
+    });
+
+    gsap.set(videoWrap, {
+      opacity: 0
+    });
+
+    gsap.set(videoEl, {
+      scale: 1.08
+    });
+
+    const footerTl = gsap.timeline({
+      scrollTrigger: {
+        id: 'cinematicFooterTypography',
+        trigger: giantWrapper,
+        start: 'top 96%',
+        end: 'bottom 98%',
+        scrub: 0.85,
+        invalidateOnRefresh: true,
+        onEnter: () => {
+          isFooterVisible = true;
+          playVideoSafely();
+        },
+        onEnterBack: () => {
+          isFooterVisible = true;
+          playVideoSafely();
+        },
+        onLeaveBack: () => {
+          isFooterVisible = false;
+          pauseVideoSafely();
+        }
+      }
+    });
+
+    footerTl.to(
+      giantTrack,
+      {
+        yPercent: 0,
+        opacity: 1,
+        filter: isSmallMobile ? 'none' : 'blur(0px)',
+        ease: 'power2.out',
+        duration: 0.75
+      },
+      0
+    );
+
+    footerTl.to(
+      videoEl,
+      {
+        scale: 1,
+        ease: 'power2.out',
+        duration: 0.85
+      },
+      0.15
+    );
+
+    footerTl.to(
+      videoWrap,
+      {
+        opacity: 1,
+        ease: 'power2.out',
+        duration: 0.75
+      },
+      0.25
+    );
+
+    // Fade out underlying static gradient text as video mask reveals to prevent edge halo bleed
+    footerTl.to(
+      giantName,
+      {
+        opacity: 0,
+        ease: 'power2.out',
+        duration: 0.65
+      },
+      0.35
+    );
+  }, giantWrapper);
+
+  // Expose cleanup hook on window for lifecycle safety
+  window.__cleanupCinematicFooter = () => {
+    ctx.revert();
+    window.removeEventListener('themechange', onThemeChange);
+    videoEl.removeEventListener('error', onVideoError);
+    if (resizeObserver) resizeObserver.disconnect();
+    if (io) io.disconnect();
+    if (resizeRaf) cancelAnimationFrame(resizeRaf);
+  };
 }
 
 /* ============ Card Spotlight: Soft Red Radial Glow Following Pointer ============ */
