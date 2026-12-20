@@ -16,91 +16,105 @@
       'about.txt': {
         type: 'file',
         content: `[JABEZ GABRIELRAJ E]
-Title: Cybersecurity Student & Blue Team Operations
+Title: Second-Year Cybersecurity Student & Blue-Team Builder
+Institution: Karunya Institute of Technology and Sciences (B.Tech CSE — Cybersecurity, 2025–2029)
+CGPA: 8.38 / 10.0
+Experience: Cybersecurity Analyst Intern — ZyrOps LLP (May 2026 – Aug 2026)
 Location: Coimbatore, Tamil Nadu, India
-Specialization: Linux Hardening, Threat Detection, Cloud Defense (AWS), SIEM Analysis
-Philosophy: "Defense in depth — assume breach, verify continuously, automate response."
-Status: Available for security engineering, blue-team & SOC internships.`
+Focus: Linux systems, cloud infrastructure, threat scanning, and infrastructure hardening.
+Status: Open to internships, campus roles, and security-adjacent collaborations.`
       },
       'contact.txt': {
         type: 'file',
         content: `[SECURE COMMS & REACHABILITY]
-Email:    jabezgabrielraj@gmail.com
-LinkedIn: https://linkedin.com/in/jabez-gabrielraj
+Email:    2008zpm@gmail.com
+Phone:    +91 96778 55102
+LinkedIn: https://www.linkedin.com/in/jabez-gabrielraj-e/
 GitHub:   https://github.com/cyber-jabez
 Location: Coimbatore, India (IST · UTC+5:30)
-Security: OpenPGP Key ID: 0x9F8E7D6C5B4A3928
-Status:   Direct messages open for defensive security collaborations.`
+Status:   Open to internships, campus roles, and security-adjacent collaborations.`
       },
       'resume.txt': {
         type: 'file',
         content: `[EXECUTIVE SUMMARY — JABEZ GABRIELRAJ E]
-Education: B.Tech in Cybersecurity
+Education: B.Tech CSE (Cybersecurity), Karunya Institute of Technology and Sciences (CGPA 8.38)
+Internship: Cybersecurity Analyst Intern, ZyrOps LLP (May 2026 – Aug 2026)
+CTF Results: 02 Placements (Runner-up "Hashes Over Roses", 5th Place "Battle of Binaries")
+Certifications: 08 Completed + 1 In Progress (CompTIA Security+ SY0-701)
 Download:  Type 'open resume' or navigate to /Jabez_Gabrielraj_Resume.pdf
 
 Core Capabilities:
-  • Network Analysis & Packet Inspection: Wireshark, Zeek, Suricata, Snort
-  • SIEM & Threat Detection: Splunk, Elastic SIEM, Wazuh, Sysmon
-  • Cloud Security & IAM: AWS IAM, CloudTrail, GuardDuty, S3 security policies
-  • Incident Containment: Linux kernel hardening, iptables/nftables, PAM security`
+  • Systems & Cloud: Linux (RH124), Docker, Cloud Infrastructure, Git, Nmap
+  • Languages: Python, C, Java, JavaScript, TypeScript, HTML, CSS
+  • Security: Malware & Threat Scanning, VirusTotal API, URL Heuristics, IoT Security, Entropy Analysis`
       },
       'skills': {
         type: 'dir',
         children: {
-          'cloud-security.txt': {
+          'systems-and-cloud.txt': {
             type: 'file',
-            content: `[SUBSYSTEM: CLOUD SECURITY ARCHITECTURE]
-- Cloud Providers: AWS (IAM least privilege, VPC peering, CloudTrail, GuardDuty)
-- Container Security: Hardened Dockerfiles, non-root daemons, attack surface reduction
-- Infrastructure as Code: Defensive baseline configurations, zero-trust perimeter enforcement`
+            content: `[SUBSYSTEM: TECHNICAL & SYSTEMS]
+- Linux (Red Hat RH124 v10)
+- Docker (DataCamp Intermediate Docker)
+- Cloud Infrastructure (Google Cloud Digital Leader, OCI AI Foundations)
+- Web Development, Git (DataCamp Advanced Git), Nmap, PC Building & Hardware, AI`
           },
-          'threat-analysis.txt': {
+          'languages.txt': {
             type: 'file',
-            content: `[SUBSYSTEM: THREAT HUNTING & DETECTION ENGINEERING]
-- SIEM Platforms: Splunk, Wazuh, ELK Stack
-- Rule Engineering: Sigma rules, custom detection queries for brute-force & lateral movement
-- Artifact Analysis: Memory dump examination (Volatility), event log timeline correlation`
+            content: `[SUBSYSTEM: PROGRAMMING LANGUAGES]
+- Python
+- C
+- Java
+- JavaScript & TypeScript
+- HTML & CSS`
           },
-          'linux-hardening.txt': {
+          'security.txt': {
             type: 'file',
-            content: `[SUBSYSTEM: LINUX HARDENING & OPERATIONAL SECURITY]
-- Kernel Tuning: sysctl stack protection (disable ICMP redirects, TCP syncookies, randomize va_space)
-- Authentication: Enforced SSH ed25519 public-keys, fail2ban rate limiting, sudoers lockdown
-- Auditing: Linux auditd daemon rules monitoring execve, ptrace, and unauthorized /etc modifications`
-          },
-          'network-defense.txt': {
-            type: 'file',
-            content: `[SUBSYSTEM: NETWORK DEFENSE & RESILIENCE]
-- Stateful Filtering: iptables, nftables, pfSense firewall routing
-- Traffic Inspection: Deep packet inspection with Wireshark, anomaly detection with Zeek
-- Segmentation: 802.1Q VLAN enclaves, DMZ isolation, air-gap architecture`
+            content: `[SUBSYSTEM: SECURITY COMPETENCIES]
+- Capture The Flag (CTF) Competitions
+- Cybersecurity Fundamentals & Malware / Threat Scanning
+- VirusTotal API Integration & AI-assisted Triage
+- URL Heuristics & Threat Intelligence
+- IoT Security & Cryptographic Forensics (Shannon Entropy Analysis)`
           }
         }
       },
       'projects': {
         type: 'dir',
         children: {
-          'cira.txt': {
+          'razorshield.txt': {
             type: 'file',
-            content: `[PROJECT: CIRA — Cyber Incident Response Automation]
-Overview: An automated SOAR engine that ingests intrusion detection alerts, isolates affected host nodes, and enriches IOCs via VirusTotal and AlienVault OTX APIs.
-Tech Stack: Python, FastAPI, Docker, Redis, Snort/Suricata
-Repository: https://github.com/cyber-jabez
-Status: Production Ready`
+            content: `[PROJECT 01: RazorShield AI — Fraud & Risk Intelligence Engine]
+Overview: Real-time transaction fraud evaluation pipeline combining multi-tier ML anomaly models, automated risk scoring, and merchant telemetry triage (Razorpay AI Buildathon).
+Tech Stack: TypeScript, Python, Machine Learning, Risk Scoring, Razorpay API, Fraud Telemetry
+Repository: https://github.com/cyber-jabez/razorshield-ai`
           },
-          'sandbox-malware.txt': {
+          'phishing-guard.txt': {
             type: 'file',
-            content: `[PROJECT: Automated Behavioral Malware Sandbox]
-Overview: Isolated virtualization chamber for automated execution and analysis of suspect PE binaries, tracking process injection, registry tampering, and outbound beacon attempts.
-Tech Stack: C, Python, QEMU/KVM, Wireshark, Volatility
-Status: Research & Active Engineering`
+            content: `[PROJECT 02: Phishing-Guard Link Evaluator]
+Overview: Heuristic threat engine evaluating suspicious links, lexical patterns, domain age, redirect chains, and reputation blacklists to automate URL risk classification.
+Tech Stack: Python, Threat Intel, Heuristics, Reputation DB, Network Security, URL Analysis
+Repository: https://github.com/cyber-jabez/Phishing-Guard`
           },
-          'risk-rank.txt': {
+          'hnx-vision.txt': {
             type: 'file',
-            content: `[PROJECT: RiskRank — Vulnerability Prioritization Matrix]
-Overview: Enterprise security triage engine that merges CVSS v3.1/v4.0 scoring with real-world EPSS exploit likelihood and active threat intelligence feeds to optimize patching schedules.
-Tech Stack: TypeScript, Node.js, SQLite, Chart.js
-Status: Live Deployment`
+            content: `[PROJECT 03: HNX-INT-128 Autonomous Vision System]
+Overview: Deep vision anomaly detector processing continuous video telemetry to classify anomalous human movement, perimeter transgressions, and spatial events.
+Tech Stack: Python, Computer Vision, Deep Learning, Video Analytics, Anomaly Detection
+Repository: https://github.com/cyber-jabez/HNX-INT-128-Autonomous-Vision-Behaviour-Understanding-`
+          },
+          'pass-entropy.txt': {
+            type: 'file',
+            content: `[PROJECT 04: Password Cracker & Entropy Forensics Tool]
+Overview: Cryptographic analysis utility performing wordlist checks (MD5, SHA-1, SHA-256) and bitwise Shannon entropy calculations to benchmark credential resilience.
+Tech Stack: Python, Cryptography, Entropy Analysis, Wordlists, Hashing, SHA-256
+Repository: https://github.com/cyber-jabez/Simple-password-cracker`
+          },
+          'virustotal-sandbox.txt': {
+            type: 'file',
+            content: `[PROJECT 05: Sandbox Automation with VirusTotal + AI]
+Overview: Automated scanning pipeline integrating the VirusTotal API with AI-assisted interpretation to scan files and URLs and accelerate threat triage.
+Tech Stack: Python, VirusTotal API, AI Evaluation`
           }
         }
       },
@@ -109,11 +123,16 @@ Status: Live Deployment`
         children: {
           'certifications.txt': {
             type: 'file',
-            content: `[VERIFIED CREDENTIALS & TRAINING]
-• Blue Team Operations & Incident Response Fundamentals
-• Practical Ethical Hacking & Defensive Hardening Methodologies
-• TryHackMe: Top 5% Global Ranking (SOC Analyst Level 1, Pre-Security Path)
-• HackTheBox: Active Participant in Defensive Security & CTF Labs`
+            content: `[VERIFIED CREDENTIALS — 8 COMPLETED + 1 IN PROGRESS]
+• Red Hat System Administration I (RH124 — RHA), Ver. 10 — Red Hat [Complete]
+• Google Cloud Digital Leader Certification — Google Cloud [Complete]
+• Oracle Cloud Infrastructure 2025 — Certified AI Foundations Associate [Complete]
+• Introduction to IoT — Cisco Networking Academy [Complete]
+• Intermediate Docker — DataCamp [Complete]
+• Advanced Git — DataCamp [Complete]
+• Introduction to Cybersecurity — Cisco Networking Academy [Complete]
+• Cybersecurity Analyst Internship Certificate — ZyrOps LLP [Complete]
+• CompTIA Security+ (SY0-701) — CompTIA [In Progress]`
           }
         }
       },
@@ -125,7 +144,7 @@ Status: Live Deployment`
             content: `[FLAG DISCOVERED!]
 🚩 JGR{b1u3_t34m_d3f3nd3r_ctrl_alt_t_2026}
 Verification: Terminal Easter Egg unlocked!
-Tip: Try typing 'matrix' for cyber visualizer, or 'theme light' / 'theme dark' to switch UI.`
+Tip: Try typing 'matrix' for cyber visualizer, or 'theme light' / 'theme dark' / 'theme purple' to switch UI.`
           }
         }
       }
@@ -137,11 +156,18 @@ Tip: Try typing 'matrix' for cyber visualizer, or 'theme light' / 'theme dark' t
   let terminalBody = null;
   let terminalInput = null;
   let currentPromptPath = null;
+  let lastFocusedEl = null;
   let isOpen = false;
   let isMaximized = false;
   let currentPath = ['~']; // Array representing current directory stack
   const commandHistory = [];
   let historyIndex = -1;
+  const activeIntervals = new Set();
+
+  function clearActiveIntervals() {
+    activeIntervals.forEach((id) => clearInterval(id));
+    activeIntervals.clear();
+  }
 
   // Resolve VFS node from relative or absolute path string
   function resolveNode(pathStr) {
@@ -210,6 +236,7 @@ Tip: Try typing 'matrix' for cyber visualizer, or 'theme light' / 'theme dark' t
     modal.id = 'cyberTerminalModal';
     modal.className = 'cyber-terminal-modal';
     modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
     modal.setAttribute('aria-label', 'Interactive Security Terminal');
     modal.setAttribute('aria-hidden', 'true');
     modal.setAttribute('data-lenis-prevent', 'true');
@@ -261,7 +288,7 @@ Tip: Try typing 'matrix' for cyber visualizer, or 'theme light' / 'theme dark' t
             <span class="cyber-prompt">
               <span class="prompt-user">guest</span><span class="prompt-at">@</span><span class="prompt-host">jgr-sec</span>:<span class="prompt-path" id="termPromptPath">${getDisplayPath()}</span><span class="prompt-char">$</span>
             </span>
-            <input type="text" id="cyberTerminalInput" class="cyber-terminal-input" autocomplete="off" spellcheck="false" autofocus aria-label="Terminal Command Input" />
+            <input type="text" id="cyberTerminalInput" class="cyber-terminal-input" autocomplete="off" spellcheck="false" aria-label="Terminal Command Input" />
           </div>
         </div>
 
@@ -322,6 +349,7 @@ Tip: Try typing 'matrix' for cyber visualizer, or 'theme light' / 'theme dark' t
   // Terminal Window Control
   function openTerminal() {
     if (!terminalModal) createTerminalDOM();
+    lastFocusedEl = document.activeElement;
     terminalModal.classList.add('open');
     terminalModal.setAttribute('aria-hidden', 'false');
     document.body.classList.add('terminal-active');
@@ -340,6 +368,7 @@ Tip: Try typing 'matrix' for cyber visualizer, or 'theme light' / 'theme dark' t
 
   function closeTerminal() {
     if (!terminalModal) return;
+    clearActiveIntervals();
     terminalModal.classList.remove('open');
     terminalModal.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('terminal-active');
@@ -347,6 +376,10 @@ Tip: Try typing 'matrix' for cyber visualizer, or 'theme light' / 'theme dark' t
       window.lenis.start();
     }
     isOpen = false;
+    if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+      lastFocusedEl.focus();
+      lastFocusedEl = null;
+    }
   }
 
   function toggleTerminal() {
@@ -649,6 +682,7 @@ Tip: Try typing 'matrix' for cyber visualizer, or 'theme light' / 'theme dark' t
   }
 
   function cmdClear() {
+    clearActiveIntervals();
     const historyContainer = document.getElementById('cyberTerminalHistory');
     if (historyContainer) historyContainer.innerHTML = '';
   }
@@ -734,7 +768,7 @@ Tip: Try typing 'matrix' for cyber visualizer, or 'theme light' / 'theme dark' t
     const targets = {
       home: 'index.html#hero',
       hero: 'index.html#hero',
-      about: 'index.html#about',
+      about: 'index.html#profile',
       experience: 'index.html#experience',
       projects: 'projects.html',
       skills: 'skills.html',
@@ -775,10 +809,12 @@ Tip: Try typing 'matrix' for cyber visualizer, or 'theme light' / 'theme dark' t
 
       if (count >= maxPings) {
         clearInterval(interval);
+        activeIntervals.delete(interval);
         printOutput(`--- ${escapeHtml(host)} ping statistics ---<br/>${maxPings} packets transmitted, ${maxPings} received, 0% packet loss`);
         scrollToBottom();
       }
     }, 350);
+    activeIntervals.add(interval);
   }
 
   function cmdHistory() {
@@ -795,9 +831,16 @@ Tip: Try typing 'matrix' for cyber visualizer, or 'theme light' / 'theme dark' t
   }
 
   function cmdMatrix() {
-    printOutput(`<div class="matrix-text" id="termMatrixRain">Initializing secure cipher feed...</div>`);
-    const container = document.getElementById('termMatrixRain');
-    if (!container) return;
+    const historyContainer = document.getElementById('cyberTerminalHistory');
+    if (!historyContainer) return;
+    const container = document.createElement('div');
+    container.className = 'matrix-text';
+    container.textContent = 'Initializing secure cipher feed...';
+    const row = document.createElement('div');
+    row.className = 'cyber-output-block';
+    row.appendChild(container);
+    historyContainer.appendChild(row);
+    scrollToBottom();
 
     let frames = 0;
     const glyphs = '01アイウエオカキクケコサシスセソタチツテト0123456789ABCDEF!@#$%^&*<>[]{}';
@@ -807,15 +850,20 @@ Tip: Try typing 'matrix' for cyber visualizer, or 'theme light' / 'theme dark' t
       for (let i = 0; i < 48; i++) {
         line += glyphs[Math.floor(Math.random() * glyphs.length)];
       }
-      container.innerHTML += `<div class="matrix-line">${line}</div>`;
+      const lineEl = document.createElement('div');
+      lineEl.className = 'matrix-line';
+      lineEl.textContent = line;
+      container.appendChild(lineEl);
       scrollToBottom();
 
       if (frames > 12) {
         clearInterval(interval);
+        activeIntervals.delete(interval);
         printOutput(`<span class="term-highlight">[CIPHER FEED TERMINATED // OPERATIONAL INTEGRITY 100%]</span>`);
         scrollToBottom();
       }
     }, 80);
+    activeIntervals.add(interval);
   }
 
   // Keyboard navigation & Autocomplete
@@ -903,6 +951,23 @@ Tip: Try typing 'matrix' for cyber visualizer, or 'theme light' / 'theme dark' t
       closeTerminal();
       return;
     }
+
+    // Tab focus trap inside open terminal dialog
+    if (e.key === 'Tab' && terminalModal && isOpen) {
+      const focusable = Array.from(terminalModal.querySelectorAll('button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+        .filter(el => el.offsetParent !== null);
+      if (focusable.length) {
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    }
   }
 
   function autocomplete() {
@@ -964,6 +1029,24 @@ Tip: Try typing 'matrix' for cyber visualizer, or 'theme light' / 'theme dark' t
     if (e.key === 'Escape' && isOpen) {
       e.preventDefault();
       closeTerminal();
+      return;
+    }
+
+    // Tab focus trap across entire terminal window (including titlebar buttons)
+    if (e.key === 'Tab' && terminalModal && isOpen) {
+      const focusable = Array.from(terminalModal.querySelectorAll('button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+        .filter(el => el.offsetParent !== null);
+      if (focusable.length) {
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     }
   });
 

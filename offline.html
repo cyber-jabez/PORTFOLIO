@@ -53,10 +53,10 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,600;9..144,900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=5.3">
-  <link rel="stylesheet" href="christmas.css?v=1.2">
+  <link rel="stylesheet" href="styles.css?v=5.5">
+  <link rel="stylesheet" href="christmas.css?v=1.4">
   <script>
-    (function () { try { document.documentElement.setAttribute('data-theme', 'dark'); document.documentElement.style.colorScheme = 'dark'; } catch (e) { } })();
+    (function () { try { var t = localStorage.getItem('portfolio-theme'); var theme = (t === 'light' || t === 'dark') ? t : 'dark'; document.documentElement.setAttribute('data-theme', theme); document.documentElement.style.colorScheme = theme; } catch (e) { } })();
   </script>
 </head>
 
@@ -218,9 +218,9 @@
     </div>
   </footer>
 
-  <script src="theme.js?v=1.4"></script>
-  <script src="terminal.js?v=1.6"></script>
-  <script src="contextMenu.js?v=1.0"></script>
+  <script src="theme.js?v=1.6"></script>
+  <script src="terminal.js?v=1.9"></script>
+  <script src="contextMenu.js?v=1.2"></script>
   <script>
     (function () {
       const hostEl = document.getElementById('diagHost');
@@ -476,15 +476,17 @@
 
       // Keyboard shortcuts
       window.addEventListener('keydown', function (e) {
+        const tag = document.activeElement && document.activeElement.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        if (document.body.classList.contains('terminal-active')) return;
+        if (window.PortfolioContextMenu && typeof window.PortfolioContextMenu.isOpen === 'function' && window.PortfolioContextMenu.isOpen()) return;
         if (e.key === 'r' || e.key === 'R') {
-          if (document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
-            e.preventDefault();
-            if (isOnlineRestored || (retryBtn && retryBtn.classList.contains('connected'))) {
-              navigateToHero();
-            } else {
-              probeConnection();
-            }
-          }
+          e.preventDefault();
+          if (isOnlineRestored || (retryBtn && retryBtn.classList.contains('connected'))) {
+            navigateToHero();
+          } else {
+            probeConnection();
+        }
         }
         if (e.key === 'Escape' || e.key === 'h' || e.key === 'H') {
           navigateToHero();
@@ -495,6 +497,7 @@
       updateProbeTimestamp();
     })();
   </script>
+  <script src="christmas.js?v=1.3"></script>
 </body>
 
 </html>

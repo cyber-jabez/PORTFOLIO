@@ -46,9 +46,31 @@ function serveFile(req, res, filePath) {
     // Handle Range header for video streaming/looping (HTTP 206)
     const range = req.headers.range;
     if (range && (ext === '.mp4' || ext === '.webm')) {
-      const parts = range.replace(/bytes=/, '').split('-');
-      const start = parseInt(parts[0], 10);
-      const end = parts[1] ? parseInt(parts[1], 10) : stats.size - 1;
+      const match = /^bytes=(\d*)-(\d*)$/.exec(range.trim());
+      if (!match) {
+        res.writeHead(416, { 'Content-Range': `bytes */${stats.size}` });
+        res.end();
+        return;
+      }
+
+      let start;
+      let end;
+      if (match[1] === '' && match[2] !== '') {
+        // Suffix byte range (e.g. bytes=-500)
+        const suffix = parseInt(match[2], 10);
+        start = Math.max(0, stats.size - suffix);
+        end = stats.size - 1;
+      } else {
+        start = match[1] ? parseInt(match[1], 10) : 0;
+        end = match[2] ? Math.min(parseInt(match[2], 10), stats.size - 1) : stats.size - 1;
+      }
+
+      if (Number.isNaN(start) || Number.isNaN(end) || start < 0 || start >= stats.size || end < start) {
+        res.writeHead(416, { 'Content-Range': `bytes */${stats.size}` });
+        res.end();
+        return;
+      }
+
       const chunksize = end - start + 1;
       const stream = fs.createReadStream(filePath, { start, end });
       res.writeHead(206, {
@@ -81,13 +103,20 @@ function serveFile(req, res, filePath) {
 
 const server = http.createServer((req, res) => {
   const parsedUrl = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
-  let pathname = decodeURIComponent(parsedUrl.pathname);
+  let pathname;
+  try {
+    pathname = decodeURIComponent(parsedUrl.pathname);
+  } catch (e) {
+    res.writeHead(400, { 'Content-Type': 'text/plain' });
+    res.end('Bad Request');
+    return;
+  }
 
   // Normalize path
   let safePath = path.normalize(path.join(PUBLIC_DIR, pathname));
 
-  // Security check: ensure path is within PUBLIC_DIR
-  if (!safePath.startsWith(PUBLIC_DIR)) {
+  // Security check: ensure path is strictly within PUBLIC_DIR (avoid prefix bypass)
+  if (safePath !== PUBLIC_DIR && !safePath.startsWith(PUBLIC_DIR + path.sep)) {
     res.writeHead(403, { 'Content-Type': 'text/plain' });
     res.end('Forbidden');
     return;

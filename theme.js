@@ -12,10 +12,13 @@
   const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   /**
-   * Get the initial theme: saved in localStorage, or system preference, fallback to dark
-   * Requirement: Always load with dark theme on every refresh (no memory theme persistence)
+   * Get the initial theme: saved user preference in localStorage, defaulting to dark
    */
   function getPreferredTheme() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved === 'light' || saved === 'dark') return saved;
+    } catch (e) {}
     return 'dark';
   }
 
@@ -44,6 +47,11 @@
   function applyTheme(theme) {
     document.documentElement.setAttribute(THEME_ATTR, theme);
     document.documentElement.style.colorScheme = theme === 'light' ? 'light' : 'dark';
+    if (theme === 'dark' || theme === 'light') {
+      try {
+        localStorage.setItem(STORAGE_KEY, theme);
+      } catch (e) {}
+    }
 
     // Update all theme toggle buttons on the page
     document.querySelectorAll('.theme-toggle').forEach((btn) => {
@@ -187,16 +195,12 @@
     switchThemeWithAnimation(next);
     setTimeout(() => {
       isThemeTransitioning = false;
-    }, 320);
+    }, 520);
   }
 
   // Initialize theme as soon as DOM is ready
   function init() {
-    // Unconditionally initialize with standard dark theme on every refresh
-    applyTheme('dark');
-    try {
-      localStorage.removeItem(STORAGE_KEY);
-    } catch (e) {}
+    applyTheme(getPreferredTheme());
 
     // Bind all theme toggles
     document.querySelectorAll('.theme-toggle').forEach((btn) => {
@@ -217,13 +221,6 @@
       if (e.altKey && (e.key === 't' || e.key === 'T')) {
         e.preventDefault();
         toggleTheme();
-      }
-    });
-
-    // Listen for OS system theme changes if user hasn't explicitly set preference
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-      if (!localStorage.getItem(STORAGE_KEY)) {
-        applyTheme(e.matches ? 'dark' : 'light');
       }
     });
   }

@@ -154,8 +154,8 @@ function initProjectsReel() {
         trigger: '#projects',
         pin: true,
         start: 'top top',
-        end: () => `+=${getScrollAmount()}`,
-        scrub: 0.8, // Fluid inertia sync with Lenis
+        end: () => `+=${Math.round(getScrollAmount() * 0.72)}`,
+        scrub: 0.7, // Snappier horizontal reel travel synced with Lenis
         invalidateOnRefresh: true,
         onUpdate: (self) => {
           const p = self.progress;
@@ -204,7 +204,8 @@ function initProjectsReel() {
       const max = viewport.scrollWidth - viewport.clientWidth;
       const p = max > 0 ? viewport.scrollLeft / max : 0;
       if (fill) fill.style.width = `${p * 100}%`;
-      const activeIndex = Math.min(3, Math.floor(p * 4));
+      const panelCount = document.querySelectorAll('.project-panel').length || 1;
+      const activeIndex = Math.min(panelCount - 1, Math.round(p * (panelCount - 1)));
       ticks.forEach((tick, i) => {
         tick.classList.toggle('active', i === activeIndex);
       });
@@ -528,6 +529,7 @@ function initNav() {
     menuBtn.setAttribute('aria-expanded', menuOpen);
 
     if (menuOpen) {
+      mobileNav.removeAttribute('inert');
       mobileNav.classList.add('open');
       document.body.style.overflow = 'hidden';
       if (lenis) lenis.stop();
@@ -535,6 +537,7 @@ function initNav() {
       gsap.to(mobileNav, { yPercent: 100, duration: 0.5, ease: 'power4.inOut' });
       gsap.to(mobileNavLinks, { opacity: 1, y: 0, duration: 0.45, stagger: 0.05, ease: 'power3.out', delay: 0.1 });
     } else {
+      mobileNav.setAttribute('inert', '');
       mobileNav.classList.remove('open');
       document.body.style.overflow = '';
       if (lenis) lenis.start();
@@ -667,22 +670,11 @@ function initModal() {
     if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
   }
 
-  // Bind to cards and deep dive buttons
+  // Bind to cards (pointer convenience) and explicit deep dive button (accessible keyboard control)
   document.querySelectorAll('.project-card').forEach(card => {
-    card.setAttribute('tabindex', '0');
-    card.setAttribute('role', 'button');
-
     card.addEventListener('click', (e) => {
-      if (e.target.closest('a')) return;
+      if (e.target.closest('a, button')) return;
       openModal(card);
-    });
-
-    card.addEventListener('keydown', (e) => {
-      if (e.target.closest('a')) return;
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openModal(card);
-      }
     });
 
     const btn = card.querySelector('.btn-details');
@@ -697,7 +689,26 @@ function initModal() {
   if (closeBtn) closeBtn.addEventListener('click', closeModal);
   overlay.addEventListener('click', (e) => { if (e.target === overlay) closeModal(); });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal();
+    if (!overlay.classList.contains('open')) return;
+    if (e.key === 'Escape') {
+      closeModal();
+      return;
+    }
+    if (e.key === 'Tab') {
+      const focusable = Array.from(overlay.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+        .filter(el => el.offsetParent !== null);
+      if (focusable.length) {
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    }
   });
 }
 
@@ -1453,12 +1464,15 @@ function initPreloader(onComplete) {
     return;
   }
 
-  // If user prefers reduced motion, skip intro animation immediately
-  if (reduceMotion) {
+  // If user prefers reduced motion or already saw intro this session, skip immediately
+  let seenIntro = false;
+  try { seenIntro = sessionStorage.getItem('jgr_intro_shown') === '1'; } catch (e) {}
+  if (reduceMotion || seenIntro) {
     preloader.style.display = 'none';
     if (onComplete) onComplete();
     return;
   }
+  try { sessionStorage.setItem('jgr_intro_shown', '1'); } catch (e) {}
 
   // Lock scrolling during preloader intro
   document.body.classList.add('loading-lock');
@@ -1471,9 +1485,14 @@ function initPreloader(onComplete) {
   const shield = preloader.querySelector('.preloader-shield');
 
   let isDismissed = false;
+  let handleKeySkip = null;
   const dismiss = () => {
     if (isDismissed) return;
     isDismissed = true;
+    if (handleKeySkip) {
+      window.removeEventListener('keydown', handleKeySkip);
+      handleKeySkip = null;
+    }
 
     // Smooth curtain lift animation
     const exitTl = gsap.timeline({
@@ -1495,9 +1514,8 @@ function initPreloader(onComplete) {
 
   // Skip instantly on click or keyboard press
   preloader.addEventListener('click', dismiss);
-  const handleKeySkip = (e) => {
+  handleKeySkip = (e) => {
     if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter') {
-      window.removeEventListener('keydown', handleKeySkip);
       dismiss();
     }
   };
@@ -1516,7 +1534,7 @@ function initPreloader(onComplete) {
 
   introTl.to(progressObj, {
     value: 100,
-    duration: 1.05,
+    duration: 0.55,
     ease: 'power2.inOut',
     onUpdate: () => {
       const val = Math.round(progressObj.value);
@@ -1533,12 +1551,12 @@ function initPreloader(onComplete) {
       }
     },
     onComplete: () => {
-      setTimeout(dismiss, 140);
+      setTimeout(dismiss, 80);
     }
   }, '-=0.15');
 
-  // Failsafe auto-dismiss after 1.6s for headless AI crawlers, bots, or slow environments
-  setTimeout(dismiss, 1600);
+  // Failsafe auto-dismiss after 0.9s
+  setTimeout(dismiss, 900);
 }
 
 /* ============ Service Worker Registration (Offline Resilience) ============ */
@@ -1649,12 +1667,67 @@ function initNetworkStatusMonitor() {
   }
 }
 
+/* ============ UX Utilities: Header Terminal Launcher & Copy Email ============ */
+function initUxUtilities() {
+  const termBtn = document.getElementById('terminalLaunchBtn');
+  if (termBtn) {
+    termBtn.addEventListener('click', () => {
+      if (window.cyberTerminal && typeof window.cyberTerminal.open === 'function') {
+        window.cyberTerminal.open();
+      }
+    });
+  }
+
+  document.querySelectorAll('.copy-email-btn').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const email = btn.dataset.email || '2008zpm@gmail.com';
+      const origHtml = btn.innerHTML;
+
+      const onCopied = () => {
+        btn.classList.add('copied');
+        btn.textContent = 'Copied ✓';
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          btn.innerHTML = origHtml;
+        }, 2000);
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(email).then(onCopied).catch(() => {
+          const ta = document.createElement('textarea');
+          ta.value = email;
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          onCopied();
+        });
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = email;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        onCopied();
+      }
+    });
+  });
+}
+
 /* ============ Main Boot Sequence ============ */
 function boot() {
   initServiceWorker();
   initNetworkStatusMonitor();
   initDynamicGreeting();
   initLiveIstClock();
+  initUxUtilities();
   const main = document.querySelector('main');
   if (main) gsap.set(main, { opacity: 1 });
 
@@ -1707,7 +1780,7 @@ window.addEventListener('load', () => {
     if (main && getComputedStyle(main).opacity === '0') gsap.set(main, { opacity: 1 });
     if (!hasPageIntroRun) {
       pageIntro();
-    } else {
+    } else if (document.querySelector('.hero-name .word-mask span')) {
       gsap.to('.hero-name .word-mask span', { yPercent: 0, opacity: 1, rotateX: 0, duration: 0.4 });
     }
     ScrollTrigger.refresh();

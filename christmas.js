@@ -51,27 +51,51 @@
     setTimeout(() => syncXmasHeroShader(nextTheme), 20);
   });
 
-  if (REDUCED_MOTION) return;
+  // Keep --header-h synced so the micro-LED garland always sits flush below <header>
+  function syncHeaderHeight() {
+    const header = document.querySelector('header');
+    if (header) {
+      const h = Math.round(header.getBoundingClientRect().height);
+      if (h > 0) document.documentElement.style.setProperty('--header-h', `${h}px`);
+    }
+  }
 
   // 1. Minimal Micro-LED Garland under Header
   function initLightsBar() {
     if (document.getElementById('xmasLightsBar')) return;
+    syncHeaderHeight();
     const bar = document.createElement('div');
     bar.id = 'xmasLightsBar';
     bar.className = 'xmas-lights-bar';
     bar.setAttribute('aria-hidden', 'true');
-    const bulbCount = window.innerWidth < 640 ? 18 : 36;
-    for (let i = 0; i < bulbCount; i++) {
-      const bulb = document.createElement('span');
-      bulb.className = 'xmas-bulb';
-      bar.appendChild(bulb);
+
+    function populateBulbs() {
+      const desired = window.innerWidth < 640 ? 18 : 36;
+      if (bar.children.length === desired) return;
+      bar.innerHTML = '';
+      for (let i = 0; i < desired; i++) {
+        const bulb = document.createElement('span');
+        bulb.className = 'xmas-bulb';
+        bar.appendChild(bulb);
+      }
     }
+    populateBulbs();
     document.body.appendChild(bar);
+
+    const header = document.querySelector('header');
+    if (header && typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(syncHeaderHeight);
+      ro.observe(header);
+    }
+    window.addEventListener('resize', () => {
+      syncHeaderHeight();
+      populateBulbs();
+    });
   }
 
   // 2. Subtle Falling Snowfall Canvas
   function initSnowfall() {
-    if (document.getElementById('christmasSnowCanvas')) return;
+    if (REDUCED_MOTION || document.getElementById('christmasSnowCanvas')) return;
     const canvas = document.createElement('canvas');
     canvas.id = 'christmasSnowCanvas';
     canvas.setAttribute('aria-hidden', 'true');
@@ -107,7 +131,7 @@
     function renderSnow() {
       ctx.clearRect(0, 0, width, height);
       const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-      const baseColor = isLight ? '180, 210, 200' : '248, 250, 252';
+      const baseColor = isLight ? '255, 255, 255' : '248, 250, 252';
 
       for (let i = 0; i < flakes.length; i++) {
         const f = flakes[i];
@@ -124,7 +148,7 @@
 
         ctx.beginPath();
         ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${baseColor}, ${f.alpha})`;
+        ctx.fillStyle = `rgba(${baseColor}, ${isLight ? Math.min(0.85, f.alpha + 0.28) : f.alpha})`;
         ctx.fill();
       }
 
@@ -228,7 +252,7 @@
         (entries) => {
           entries.forEach((entry) => {
             isHeroVisible = entry.isIntersecting;
-            if (isHeroVisible && !rafId && !REDUCED_MOTION) {
+            if (isHeroVisible && !document.hidden && !rafId && !REDUCED_MOTION) {
               drawTree();
             }
           });
@@ -237,6 +261,15 @@
       );
       io.observe(hero);
     }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      } else if (!document.hidden && isHeroVisible && !rafId && !REDUCED_MOTION) {
+        drawTree();
+      }
+    });
 
     window.addEventListener('resize', resizeTreeCanvas);
 
@@ -271,7 +304,6 @@
       for (let i = 0; i < 5; i++) {
         const a1 = (i * 2 * Math.PI) / 5 - Math.PI / 2;
         const aMid = a1 + Math.PI / 5;
-        const a2 = a1 + (2 * Math.PI) / 5;
         const px = Math.cos(a1) * outerR;
         const py = Math.sin(a1) * outerR;
         const mx1 = Math.cos(aMid) * innerR;
@@ -326,7 +358,7 @@
       ctx.restore();
     }
 
-    function drawGarlandPass(cx, cy, scale, fov, rot, isFrontPass) {
+    function drawGarlandPass(cx, cy, scale, rot, isFrontPass) {
       const steps = 160;
       const turns = 4.5;
       ctx.save();
@@ -376,18 +408,17 @@
     }
 
     function drawTree() {
-      if (!isHeroVisible) {
+      if (!isHeroVisible || document.hidden) {
         rafId = null;
         return;
       }
 
       ctx.clearRect(0, 0, width, height);
-      rotY += 0.01;
+      if (!REDUCED_MOTION) rotY += 0.01;
 
-      const scale = Math.min(width, height * 0.9) * 0.96;
-      const cx = width * 0.57; // Shifted further right
-      const cy = height * 0.51;
-      const fov = 2.4;
+      const scale = Math.min(width, height * 0.9) * 0.88;
+      const cx = width * 0.56;
+      const cy = height * 0.55;
 
       // 1. Soft warm ground reflection
       const baseY = cy + 0.49 * scale;
@@ -412,7 +443,7 @@
       ctx.fillRect(cx - trunkW / 2, cy + 0.37 * scale, trunkW, trunkH);
 
       // 3. Back-pass golden garland (behind boughs)
-      drawGarlandPass(cx, cy, scale, fov, rotY, false);
+      drawGarlandPass(cx, cy, scale, rotY, false);
 
       // 4. Sculpted 6-Tier Evergreen Pine Boughs (smooth 3D-shaded cones with scalloped frost rims)
       for (let tIdx = 0; tIdx < tiers.length; tIdx++) {
@@ -462,7 +493,7 @@
       }
 
       // 5. Front-pass glowing champagne-gold ribbon garland
-      drawGarlandPass(cx, cy, scale, fov, rotY, true);
+      drawGarlandPass(cx, cy, scale, rotY, true);
 
       // 6. Front-visible Fairy Lights & Glossy 3D Glass Baubles
       const cosY = Math.cos(rotY);
@@ -553,8 +584,10 @@
   }
 
   window.addEventListener('DOMContentLoaded', () => {
-    initLightsBar();
-    initSnowfall();
+    if (!REDUCED_MOTION) {
+      initLightsBar();
+      initSnowfall();
+    }
     initHeroChristmasTree();
   });
 })();
