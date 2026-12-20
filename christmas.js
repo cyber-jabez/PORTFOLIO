@@ -9,19 +9,19 @@
   const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const XMAS_DARK_GRAINIENT = {
-    colors: ['#020805', '#062818', '#064E3B', '#7F1D1D', '#D62828', '#F59E0B'],
+    colors: ['#030806', '#061510', '#0f2b22', '#1f4739', '#3f3021', '#c2984e'],
     lightMode: false
   };
 
   const XMAS_LIGHT_GRAINIENT = {
-    colors: ['#F3F7F5', '#ECFDF5', '#FEF3C7', '#FCA5A5', '#DC2626', '#065F46'],
+    colors: ['#eff4f1', '#dfe9e3', '#c1d4c9', '#8eada0', '#4f7062', '#1e352b'],
     lightMode: false
   };
 
   function getXmasGrainientConfig(theme) {
     if (theme === 'purple') {
       return {
-        colors: ['#07000e', '#160028', '#3b0764', '#6b21a8', '#a855f7', '#e9d5ff'],
+        colors: ['#04070d', '#0c1322', '#142c2a', '#263a47', '#42525e', '#7fb9bf'],
         lightMode: false
       };
     }
@@ -167,10 +167,10 @@
     renderSnow();
   }
 
-  // 3. Sculpted 3D Spinning Christmas Tree on Hero Right Side (Smooth Boughs, Ribbons & Glossy Ornaments)
+  // 3. Sculpted 3D Spinning Christmas Tree on Hero Right Side (skip when Floating Universe hero is active)
   function initHeroChristmasTree() {
     const hero = document.getElementById('hero');
-    if (!hero || document.getElementById('xmasHeroTreeWrap')) return;
+    if (!hero || document.getElementById('floatingUniverseMount') || document.getElementById('xmasHeroTreeWrap')) return;
 
     const wrap = document.createElement('div');
     wrap.id = 'xmasHeroTreeWrap';

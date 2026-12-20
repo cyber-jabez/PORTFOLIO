@@ -1,0 +1,326 @@
+/* ==========================================================================
+   LIQUID CHROME & OBSIDIAN MONOLITH — Ultra-Minimal Luxury Design System
+   Swiss editorial precision · Linear / Apple Pro / x.ai inspired
+   Monochrome base + 1 sharp accent per theme (Dark / Light / Purple)
+   ZERO blur cards · Seamless transition from hero sculpture into gradient
+   ========================================================================== */
+
+/* Suppress legacy decorative layers */
+#xmasHeroTreeWrap,
+#heroStripes,
+.xmas-lights-bar,
+#heroGrainient {
+  display: none !important;
+}
+
+#christmasSnowCanvas {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+/* Monochrome + Single Sharp Accent Tokens */
+:where(:root),
+[data-theme="dark"] {
+  --bg: #060608;
+  --bg-secondary: #0c0d11;
+  --bg-card: transparent;
+  --bg-card-hover: rgba(244, 243, 240, 0.035);
+  --bg-header: rgba(6, 6, 8, 0.72);
+  --bg-nav: rgba(6, 6, 8, 0.96);
+  --ink: #F4F3F0;
+  --dim: rgba(244, 243, 240, 0.62);
+  --faint: rgba(244, 243, 240, 0.36);
+  --scarlet: #E8EDF2;
+  --scarlet-dim: rgba(232, 237, 242, 0.12);
+  --scarlet-glow: rgba(232, 237, 242, 0.22);
+  --line: rgba(244, 243, 240, 0.11);
+  --modal-bg: #0b0c10;
+  --card-border: rgba(244, 243, 240, 0.10);
+}
+
+[data-theme="light"] {
+  --bg: #F4F4F2;
+  --bg-secondary: #EAEAE6;
+  --bg-card: transparent;
+  --bg-card-hover: rgba(11, 12, 14, 0.03);
+  --bg-header: rgba(244, 244, 242, 0.80);
+  --bg-nav: rgba(244, 244, 242, 0.97);
+  --ink: #0B0C0E;
+  --dim: rgba(11, 12, 14, 0.62);
+  --faint: rgba(11, 12, 14, 0.38);
+  --scarlet: #181B20;
+  --scarlet-dim: rgba(24, 27, 32, 0.09);
+  --scarlet-glow: rgba(24, 27, 32, 0.16);
+  --line: rgba(11, 12, 14, 0.10);
+  --modal-bg: #F0F0EC;
+  --card-border: rgba(11, 12, 14, 0.10);
+}
+
+[data-theme="purple"] {
+  --bg: #07050D;
+  --bg-secondary: #100B1C;
+  --bg-card: transparent;
+  --bg-card-hover: rgba(196, 168, 255, 0.045);
+  --bg-header: rgba(7, 5, 13, 0.74);
+  --bg-nav: rgba(7, 5, 13, 0.96);
+  --ink: #F5F2FB;
+  --dim: rgba(245, 242, 251, 0.62);
+  --faint: rgba(245, 242, 251, 0.36);
+  --scarlet: #C4A8FF;
+  --scarlet-dim: rgba(196, 168, 255, 0.14);
+  --scarlet-glow: rgba(196, 168, 255, 0.24);
+  --line: rgba(245, 242, 251, 0.11);
+  --modal-bg: #0E091A;
+  --card-border: rgba(196, 168, 255, 0.12);
+}
+
+/* Seamless full-viewport monochrome luxury gradient behind the hero WebGL sculpture */
+#floatingUniverseMount {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  overflow: hidden;
+  background:
+    radial-gradient(62% 58% at 74% 48%, rgba(36, 42, 54, 0.38) 0%, rgba(10, 12, 16, 0.0) 70%),
+    linear-gradient(180deg, #060608 0%, #090a0e 52%, #060608 100%);
+  transition: background 0.75s ease;
+}
+
+[data-theme="light"] #floatingUniverseMount {
+  background:
+    radial-gradient(60% 56% at 74% 48%, rgba(255, 255, 255, 0.78) 0%, rgba(244, 244, 242, 0.0) 72%),
+    linear-gradient(180deg, #F4F4F2 0%, #ECECE8 55%, #F4F4F2 100%);
+}
+
+[data-theme="purple"] #floatingUniverseMount {
+  background:
+    radial-gradient(62% 58% at 74% 48%, rgba(124, 86, 204, 0.22) 0%, rgba(12, 8, 22, 0.0) 72%),
+    linear-gradient(180deg, #07050D 0%, #0C0818 52%, #07050D 100%);
+}
+
+#floatingUniverseMount canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  will-change: opacity;
+}
+
+/* Subtle architectural header */
+header,
+.site-header {
+  border-bottom: 1px solid var(--line) !important;
+  background: var(--bg-header) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+main,
+footer {
+  position: relative;
+  z-index: 2;
+}
+
+/* Ultra-subtle left vignette for effortless readability — no blur cards */
+main::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(6, 6, 8, 0.42) 0%, rgba(6, 6, 8, 0.0) 58%);
+}
+
+[data-theme="light"] main::before {
+  background: linear-gradient(90deg, rgba(244, 244, 242, 0.46) 0%, rgba(244, 244, 242, 0.0) 58%);
+}
+
+[data-theme="purple"] main::before {
+  background: linear-gradient(90deg, rgba(7, 5, 13, 0.44) 0%, rgba(7, 5, 13, 0.0) 58%);
+}
+
+/* Open Swiss Editorial Sections — ZERO blur cards, zero hard line below Hero */
+#profile,
+#experience,
+#projects,
+#skills,
+#contact,
+footer {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+}
+
+.project-card,
+.case,
+.skill-card,
+.stat-block,
+.contact-card,
+.timeline-item,
+.exp-card,
+.cert-card {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  border-color: var(--line) !important;
+}
+
+/* Hero Section — Generous Luxury Negative Space */
+#hero {
+  position: relative !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: 100svh;
+  margin: 0 !important;
+  padding: clamp(108px, 14vh, 152px) clamp(24px, 6.5vw, 108px) clamp(64px, 9vh, 96px) !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  background: transparent !important;
+  border: none !important;
+}
+
+#hero .hero-inner {
+  position: relative;
+  z-index: 3;
+  max-width: min(560px, 100%);
+}
+
+#hero .eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-bottom: 22px;
+}
+
+#hero .hero-name {
+  font-size: clamp(3.3rem, 7.6vw, 6.2rem) !important;
+  line-height: 0.96 !important;
+  letter-spacing: -0.038em !important;
+  color: var(--ink) !important;
+  margin: 0 0 22px !important;
+  font-weight: 500;
+}
+
+#hero .hero-role {
+  font-family: var(--mono);
+  font-size: clamp(11px, 1.05vw, 13px);
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: var(--scarlet);
+  margin: 0 0 18px;
+}
+
+#hero .hero-lead {
+  font-size: clamp(15px, 1.2vw, 17px);
+  line-height: 1.62;
+  color: var(--dim);
+  max-width: 44ch;
+  margin: 0 0 38px;
+}
+
+#hero .hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+/* Razor-sharp Swiss minimal buttons (2px radius, omit transform from transition so GSAP owns it) */
+#hero .hero-cta .btn {
+  border-radius: 2px !important;
+  padding: 13px 24px !important;
+  font-family: var(--mono);
+  font-size: 11.5px !important;
+  letter-spacing: 0.10em !important;
+  text-transform: uppercase;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, opacity 0.22s ease;
+}
+
+#hero .hero-cta .btn-primary {
+  background: var(--ink) !important;
+  color: var(--bg) !important;
+  border: 1px solid var(--ink) !important;
+}
+
+#hero .hero-cta .btn-primary:hover {
+  opacity: 0.84;
+}
+
+#hero .hero-cta .btn-ghost {
+  background: transparent !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+}
+
+#hero .hero-cta .btn-ghost:hover {
+  border-color: var(--ink) !important;
+  background: var(--bg-card-hover) !important;
+}
+
+/* Editorial hairlines between inner list items only */
+.section-head .section-num {
+  color: var(--scarlet) !important;
+  letter-spacing: 0.14em;
+}
+
+.proj-item,
+.exp-row,
+.skill-row {
+  border-color: var(--line) !important;
+}
+
+/* Responsive Tablet & Mobile */
+@media (max-width: 900px) {
+  #hero {
+    justify-content: flex-end;
+    padding-top: clamp(220px, 44vh, 360px) !important;
+    padding-bottom: clamp(48px, 8vh, 72px) !important;
+  }
+
+  #hero .hero-inner {
+    max-width: 100%;
+  }
+
+  #hero .hero-name {
+    font-size: clamp(2.6rem, 11vw, 3.9rem) !important;
+  }
+}
+
+@media (max-width: 560px) {
+  #hero {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+
+  #hero .hero-cta {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #hero .hero-cta .btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #floatingUniverseMount,
+  #hero .hero-cta .btn {
+    transition: none !important;
+  }
+}

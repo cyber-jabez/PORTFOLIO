@@ -73,7 +73,18 @@ function pageIntro() {
   if (hasPageIntroRun) return;
   hasPageIntroRun = true;
 
-  const tl = gsap.timeline({ delay: reduceMotion ? 0 : 0.08 });
+  if (reduceMotion) {
+    gsap.set(['header', '#hero .eyebrow', '.hero-name .word-mask span', '#hero .hero-role', '.hero-actions .btn', '.scroll-cue'], {
+      opacity: 1,
+      y: 0,
+      yPercent: 0,
+      rotateX: 0,
+      clearProps: 'transform'
+    });
+    return;
+  }
+
+  const tl = gsap.timeline({ delay: 0.08 });
   tl.from('header', { y: -26, opacity: 0, duration: 0.6, ease: 'power3.out' }, 0);
 
   document.querySelectorAll('#hero .eyebrow').forEach(el => {
@@ -716,17 +727,17 @@ function initModal() {
 let heroGrainientInstance = null;
 
 const GRAINIENT_DARK_CONFIG = {
-  colors: ['#000000', '#1c0505', '#570d08', '#99110b', '#E8271A', '#ff6b55'],
+  colors: ['#030806', '#061510', '#0f2b22', '#1f4739', '#3f3021', '#c2984e'],
   lightMode: false
 };
 
 const GRAINIENT_LIGHT_CONFIG = {
-  colors: ['#FFF0E6', '#FFB885', '#FF8C42', '#FF6B35', '#F95722', '#E8271A'],
+  colors: ['#eff4f1', '#dfe9e3', '#c1d4c9', '#8eada0', '#4f7062', '#1e352b'],
   lightMode: false
 };
 
 const GRAINIENT_PURPLE_CONFIG = {
-  colors: ['#07000e', '#160028', '#3b0764', '#6b21a8', '#a855f7', '#e9d5ff'],
+  colors: ['#04070d', '#0c1322', '#142c2a', '#263a47', '#42525e', '#7fb9bf'],
   lightMode: false
 };
 

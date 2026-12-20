@@ -5,46 +5,46 @@
 
 :where(:root),
 [data-theme="dark"] {
-  --bg: #030a06;
-  --bg-secondary: #06140c;
-  --bg-card: rgba(7, 22, 14, 0.86);
-  --bg-card-hover: rgba(11, 32, 20, 0.95);
-  --bg-header: rgba(4, 14, 8, 0.78);
-  --bg-nav: rgba(3, 10, 6, 0.97);
-  --ink: #F8FAFC;
-  --dim: #94A3B8;
-  --faint: #475569;
-  --scarlet: #D62828;
-  --scarlet-dim: rgba(214, 40, 40, 0.18);
-  --scarlet-glow: rgba(245, 158, 11, 0.36);
-  --line: rgba(248, 250, 252, 0.14);
-  --grid-dot: rgba(245, 158, 11, 0.08);
-  --modal-bg: #05120a;
-  --card-border: rgba(245, 158, 11, 0.16);
-  --brand-mark-bg: #06140c;
-  --brand-mark-border: rgba(245, 158, 11, 0.5);
-  --xmas-gold: #F59E0B;
-  --xmas-gold-soft: #FDE68A;
-  --xmas-pine: #10B981;
+  --bg: #030806;
+  --bg-secondary: #07130e;
+  --bg-card: rgba(7, 19, 14, 0.86);
+  --bg-card-hover: rgba(12, 28, 22, 0.95);
+  --bg-header: rgba(3, 8, 6, 0.72);
+  --bg-nav: rgba(3, 8, 6, 0.97);
+  --ink: #F3EFE6;
+  --dim: #9BB0A6;
+  --faint: #4E665B;
+  --scarlet: #D49B4B;
+  --scarlet-dim: rgba(212, 155, 75, 0.16);
+  --scarlet-glow: rgba(90, 216, 224, 0.24);
+  --line: rgba(243, 239, 230, 0.14);
+  --grid-dot: rgba(164, 214, 198, 0.08);
+  --modal-bg: #07130e;
+  --card-border: rgba(164, 214, 198, 0.14);
+  --brand-mark-bg: #07130e;
+  --brand-mark-border: rgba(212, 155, 75, 0.45);
+  --xmas-gold: #f2bd62;
+  --xmas-gold-soft: #fde6b4;
+  --xmas-pine: #3c8c6c;
 }
 
 [data-theme="light"] {
-  --bg: #F3F7F5;
+  --bg: #F2F4F7;
   --bg-secondary: #FFFFFF;
   --bg-card: rgba(255, 255, 255, 0.92);
   --bg-card-hover: #FFFFFF;
-  --bg-header: rgba(243, 247, 245, 0.82);
-  --bg-nav: rgba(243, 247, 245, 0.97);
-  --ink: #0B1912;
-  --dim: #3B4F45;
-  --faint: #6B7F74;
+  --bg-header: rgba(242, 244, 247, 0.82);
+  --bg-nav: rgba(242, 244, 247, 0.97);
+  --ink: #0F172A;
+  --dim: #475569;
+  --faint: #64748B;
   --scarlet: #B91C1C;
   --scarlet-dim: rgba(185, 28, 28, 0.12);
-  --scarlet-glow: rgba(217, 119, 6, 0.28);
-  --line: rgba(6, 78, 59, 0.12);
-  --grid-dot: rgba(6, 78, 59, 0.07);
-  --card-border: rgba(6, 78, 59, 0.14);
-  --brand-mark-border: rgba(217, 119, 6, 0.45);
+  --scarlet-glow: rgba(60, 76, 86, 0.24);
+  --line: rgba(15, 23, 42, 0.12);
+  --grid-dot: rgba(15, 23, 42, 0.07);
+  --card-border: rgba(15, 23, 42, 0.12);
+  --brand-mark-border: rgba(185, 28, 28, 0.42);
 }
 
 /* Snowfall Overlay Canvas (behind navbar, modals, and menus) */
