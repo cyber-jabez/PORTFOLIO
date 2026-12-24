@@ -1050,7 +1050,7 @@ section {
 
 .btn.ghost:hover {
   border-color: var(--scarlet);
-  color: #FFFFFF;
+  color: var(--bg);
 }
 
 .btn.ghost:hover::before {
@@ -3133,7 +3133,7 @@ footer {
 }
 
 [data-theme="light"] .btn.ghost:hover {
-  color: #FFFFFF;
+  color: var(--bg);
 }
 
 [data-theme="light"] .stack-chip {
@@ -4852,14 +4852,14 @@ body.terminal-active .custom-cursor-dot {
 }
 
 [data-theme="purple"] .btn.ghost {
-  border-color: rgba(168, 85, 247, 0.35);
-  color: #FAF5FF;
+  border-color: rgba(196, 168, 255, 0.28);
+  color: var(--ink);
 }
 
 [data-theme="purple"] .btn.ghost:hover {
-  border-color: #A855F7;
-  background: rgba(168, 85, 247, 0.12);
-  box-shadow: 0 0 16px rgba(168, 85, 247, 0.3);
+  border-color: var(--scarlet);
+  color: var(--bg);
+  box-shadow: 0 0 18px var(--scarlet-glow);
 }
 
 /* Stack Chips & Badges */
