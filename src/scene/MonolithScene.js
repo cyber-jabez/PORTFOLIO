@@ -118,9 +118,9 @@ function normalizeTheme(t) {
     const sculptureDiameter = 5.24;
 
     if (w <= 640) {
-      const targetSize = Math.min(visW * 0.72, visH * 0.34);
-      const scale = Math.max(0.34, Math.min(0.56, targetSize / sculptureDiameter));
-      baseY = visH * 0.24;
+      const targetSize = Math.min(visW * 0.84, visH * 0.40);
+      const scale = Math.max(0.42, Math.min(0.66, targetSize / sculptureDiameter));
+      baseY = visH * 0.22;
       heroGroup.position.set(0, baseY, zOffset);
       heroGroup.scale.setScalar(scale);
     } else if (w <= 900) {
