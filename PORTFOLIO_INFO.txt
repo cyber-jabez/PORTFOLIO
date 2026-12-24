@@ -31,7 +31,7 @@
 - **Academic Standing**: Second-year B.Tech Student
 - **CGPA**: `8.38 / 10.0`
 - **CTF Placements**: `02` (Inter-College Runner-up & National Top 5)
-- **Certifications**: `08 Completed + 1 In Progress` (`8+1`)
+- **Certifications**: `09 Completed` (`09`)
 - **Graduating Year**: `2029`
 
 ---
@@ -135,7 +135,8 @@
 
 9. **CompTIA Security+ (SY0-701)**  
    - Issuer: CompTIA  
-   - Status: In Progress (Candidate Active)
+   - Status: Complete  
+   - Credential Link: [Verify on Credly](https://www.credly.com/badges/4cfb3ef6-f546-4d59-8234-ff675f6b4f89/public_url)
 
 ---
 

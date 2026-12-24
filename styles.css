@@ -1773,6 +1773,245 @@ section {
 }
 
 /* ===== Certifications ===== */
+.secplus-spotlight {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(28px, 4vw, 56px);
+  padding: clamp(28px, 4vw, 48px);
+  margin-bottom: 36px;
+  background: var(--bg-card);
+  border: 1px solid var(--scarlet-dim);
+  border-top: 2px solid var(--scarlet);
+  box-shadow: var(--card-shadow), 0 0 0 1px rgba(232, 39, 26, 0.06) inset;
+  overflow: hidden;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+}
+
+.secplus-spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 88% 50%, var(--scarlet-dim) 0%, transparent 52%);
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.secplus-spotlight:hover {
+  border-color: var(--scarlet);
+  box-shadow: var(--card-shadow), 0 0 36px var(--scarlet-dim);
+  transform: translateY(-2px);
+}
+
+.secplus-content {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.secplus-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--scarlet);
+  margin-bottom: 18px;
+}
+
+.secplus-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--scarlet);
+  box-shadow: 0 0 0 4px var(--scarlet-dim);
+  animation: secplusPulse 2.2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+@keyframes secplusPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 3px var(--scarlet-dim);
+    opacity: 1;
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(232, 39, 26, 0);
+    opacity: 0.75;
+  }
+}
+
+.secplus-title {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(2.1rem, 4.2vw, 3.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px 18px;
+  margin-bottom: 16px;
+}
+
+.secplus-code {
+  font-family: var(--mono);
+  font-size: clamp(0.78rem, 0.9vw, 0.92rem);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--scarlet);
+  border: 1px solid var(--scarlet-dim);
+  background: var(--scarlet-dim);
+  padding: 5px 12px;
+  border-radius: 100px;
+  vertical-align: middle;
+}
+
+.secplus-desc {
+  font-family: var(--sans);
+  font-size: clamp(0.95rem, 1.05vw, 1.06rem);
+  line-height: 1.65;
+  color: var(--dim);
+  max-width: 58ch;
+  margin-bottom: 26px;
+}
+
+.secplus-specs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, auto));
+  gap: 16px 28px;
+  padding: 18px 0;
+  margin-bottom: 26px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  width: fit-content;
+  max-width: 100%;
+}
+
+.secplus-spec {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.secplus-spec .k {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.secplus-spec .v {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.secplus-spec .v.status-earned {
+  color: var(--scarlet);
+}
+
+.secplus-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.secplus-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  min-height: 44px;
+  background: var(--scarlet);
+  color: #FFFFFF;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid var(--scarlet);
+  border-radius: 100px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  white-space: nowrap;
+}
+
+.secplus-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px var(--scarlet-glow);
+}
+
+.secplus-id {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--dim);
+  text-transform: uppercase;
+}
+
+.secplus-badge-pedestal {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 20px 20px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--line);
+}
+
+.secplus-badge-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.secplus-badge-frame {
+  width: 150px;
+  min-height: 270px;
+  background: #FFFFFF;
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+}
+
+.cert-row-featured .cert-name {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+@media (max-width: 820px) {
+  .secplus-spotlight {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+
+  .secplus-badge-pedestal {
+    justify-self: center;
+  }
+
+  .secplus-specs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+}
+
 .cert-row {
   display: flex;
   justify-content: space-between;
