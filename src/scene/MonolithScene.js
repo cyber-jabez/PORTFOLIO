@@ -403,17 +403,11 @@ function normalizeTheme(t) {
   const updateScroll = () => {
     const heroH = Math.max(window.innerHeight, heroEl ? heroEl.offsetHeight : window.innerHeight);
     const y = window.scrollY;
-    if (window.innerWidth <= 640) {
-      const fadeStart = heroH * 0.05;
-      const fadeEnd = heroH * 0.44;
-      targetScrollT = Math.max(0, Math.min(1, y / Math.max(1, fadeEnd)));
-      targetCanvasOpacity = 1 - smoothstep01((y - fadeStart) / Math.max(1, fadeEnd - fadeStart));
-    } else {
-      const fadeEnd = profileEl ? Math.max(heroH * 0.65, profileEl.getBoundingClientRect().top + window.scrollY) : heroH;
-      const fadeStart = fadeEnd * 0.36;
-      targetScrollT = Math.max(0, Math.min(1, y / Math.max(1, fadeEnd)));
-      targetCanvasOpacity = 1 - smoothstep01((y - fadeStart) / Math.max(1, fadeEnd - fadeStart));
-    }
+    const isNarrow = window.innerWidth <= 640;
+    const fadeStart = heroH * 0.05;
+    const fadeEnd = heroH * (isNarrow ? 0.44 : 0.52);
+    targetScrollT = Math.max(0, Math.min(1, y / Math.max(1, fadeEnd)));
+    targetCanvasOpacity = 1 - smoothstep01((y - fadeStart) / Math.max(1, fadeEnd - fadeStart));
   };
   window.addEventListener('scroll', updateScroll, { passive: true });
   updateScroll();
