@@ -108,7 +108,10 @@ function normalizeTheme(t) {
   const layoutGroup = () => {
     const { w, h } = getSize();
     const aspect = w / h;
-    if (w <= 900) {
+    if (w <= 640) {
+      heroGroup.position.set(0, 1.55, -1.2);
+      heroGroup.scale.setScalar(0.46);
+    } else if (w <= 900) {
       heroGroup.position.set(0, 1.35, -1.2);
       heroGroup.scale.setScalar(0.76);
     } else {
@@ -399,11 +402,18 @@ function normalizeTheme(t) {
 
   const updateScroll = () => {
     const heroH = Math.max(window.innerHeight, heroEl ? heroEl.offsetHeight : window.innerHeight);
-    const fadeEnd = profileEl ? Math.max(heroH * 0.65, profileEl.getBoundingClientRect().top + window.scrollY) : heroH;
-    const fadeStart = fadeEnd * 0.36;
     const y = window.scrollY;
-    targetScrollT = Math.max(0, Math.min(1, y / Math.max(1, fadeEnd)));
-    targetCanvasOpacity = 1 - smoothstep01((y - fadeStart) / Math.max(1, fadeEnd - fadeStart));
+    if (window.innerWidth <= 640) {
+      const fadeStart = heroH * 0.05;
+      const fadeEnd = heroH * 0.44;
+      targetScrollT = Math.max(0, Math.min(1, y / Math.max(1, fadeEnd)));
+      targetCanvasOpacity = 1 - smoothstep01((y - fadeStart) / Math.max(1, fadeEnd - fadeStart));
+    } else {
+      const fadeEnd = profileEl ? Math.max(heroH * 0.65, profileEl.getBoundingClientRect().top + window.scrollY) : heroH;
+      const fadeStart = fadeEnd * 0.36;
+      targetScrollT = Math.max(0, Math.min(1, y / Math.max(1, fadeEnd)));
+      targetCanvasOpacity = 1 - smoothstep01((y - fadeStart) / Math.max(1, fadeEnd - fadeStart));
+    }
   };
   window.addEventListener('scroll', updateScroll, { passive: true });
   updateScroll();
@@ -457,7 +467,8 @@ function normalizeTheme(t) {
     innerRing.rotation.z = -0.14 + elapsed * 0.05;
 
     slabMesh.position.y = Math.sin(elapsed * 0.32) * 0.14 - scrollT * 0.45;
-    heroGroup.position.y = (window.innerWidth <= 900 ? 1.35 : 0.08) + Math.sin(elapsed * 0.42) * 0.09 - scrollT * 0.72;
+    const baseY = window.innerWidth <= 640 ? 1.55 : window.innerWidth <= 900 ? 1.35 : 0.08;
+    heroGroup.position.y = baseY + Math.sin(elapsed * 0.42) * 0.09 - scrollT * (window.innerWidth <= 640 ? 0.35 : 0.72);
 
     renderer.render(scene, camera);
   }
