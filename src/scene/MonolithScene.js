@@ -104,19 +104,37 @@ function normalizeTheme(t) {
 
   const cfg0 = THEMES[activeTheme];
   const heroGroup = new THREE.Group();
-  // Balanced right-side placement on desktop so Swiss editorial typography owns the left
+  let baseY = 0.08;
+
+  // Fluid frustum-aware sizing so the sculpture scales harmoniously on every device size
   const layoutGroup = () => {
     const { w, h } = getSize();
     const aspect = w / h;
+    const fovRad = THREE.MathUtils.degToRad(camera.fov * 0.5);
+    const zOffset = w <= 900 ? -1.2 : 0;
+    const dist = camera.position.z - zOffset;
+    const visH = 2 * Math.tan(fovRad) * dist;
+    const visW = visH * aspect;
+    const sculptureDiameter = 5.24;
+
     if (w <= 640) {
-      heroGroup.position.set(0, 1.55, -1.2);
-      heroGroup.scale.setScalar(0.46);
+      const targetSize = Math.min(visW * 0.72, visH * 0.34);
+      const scale = Math.max(0.34, Math.min(0.56, targetSize / sculptureDiameter));
+      baseY = visH * 0.24;
+      heroGroup.position.set(0, baseY, zOffset);
+      heroGroup.scale.setScalar(scale);
     } else if (w <= 900) {
-      heroGroup.position.set(0, 1.35, -1.2);
-      heroGroup.scale.setScalar(0.76);
+      const targetSize = Math.min(visW * 0.62, visH * 0.42);
+      const scale = Math.max(0.54, Math.min(0.80, targetSize / sculptureDiameter));
+      baseY = visH * 0.19;
+      heroGroup.position.set(0, baseY, zOffset);
+      heroGroup.scale.setScalar(scale);
     } else {
-      heroGroup.position.set(Math.min(2.65, aspect * 1.42), 0.08, 0);
-      heroGroup.scale.setScalar(1.0);
+      const targetSize = Math.min(visW * 0.46, visH * 0.84);
+      const scale = Math.max(0.78, Math.min(1.12, targetSize / sculptureDiameter));
+      baseY = 0.08;
+      heroGroup.position.set(Math.min(2.75, visW * 0.25), baseY, zOffset);
+      heroGroup.scale.setScalar(scale);
     }
   };
   layoutGroup();
@@ -461,7 +479,6 @@ function normalizeTheme(t) {
     innerRing.rotation.z = -0.14 + elapsed * 0.05;
 
     slabMesh.position.y = Math.sin(elapsed * 0.32) * 0.14 - scrollT * 0.45;
-    const baseY = window.innerWidth <= 640 ? 1.55 : window.innerWidth <= 900 ? 1.35 : 0.08;
     heroGroup.position.y = baseY + Math.sin(elapsed * 0.42) * 0.09 - scrollT * (window.innerWidth <= 640 ? 0.35 : 0.72);
 
     renderer.render(scene, camera);
