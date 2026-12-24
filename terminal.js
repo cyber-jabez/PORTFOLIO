@@ -40,7 +40,7 @@ Status:   Open to internships, campus roles, and security-adjacent collaboration
 Education: B.Tech CSE (Cybersecurity), Karunya Institute of Technology and Sciences (CGPA 8.38)
 Internship: Cybersecurity Analyst Intern, ZyrOps LLP (May 2026 – Aug 2026)
 CTF Results: 02 Placements (Runner-up "Hashes Over Roses", 5th Place "Battle of Binaries")
-Certifications: 09 Completed (incl. CompTIA Security+ SY0-701)
+Certifications: 12 Completed (incl. CompTIA Security+ SY0-701)
 Download:  Type 'open resume' or navigate to /Jabez_Gabrielraj_Resume.pdf
 
 Core Capabilities:
@@ -123,10 +123,13 @@ Tech Stack: Python, VirusTotal API, AI Evaluation`
         children: {
           'certifications.txt': {
             type: 'file',
-            content: `[VERIFIED CREDENTIALS — 9 COMPLETED]
+            content: `[VERIFIED CREDENTIALS — 12 COMPLETED]
 • CompTIA Security+ (SY0-701) — CompTIA [Complete]
 • Red Hat System Administration I (RH124 — RHA), Ver. 10 — Red Hat [Complete]
 • Google Cloud Digital Leader Certification — Google Cloud [Complete]
+• Generative AI Leader Certification — Google Cloud [Complete]
+• Prompt Design in Vertex AI Skill Badge — Google Cloud [Complete]
+• Artificial Intelligence Fundamentals — IBM SkillsBuild [Complete]
 • Oracle Cloud Infrastructure 2025 — Certified AI Foundations Associate [Complete]
 • Introduction to IoT — Cisco Networking Academy [Complete]
 • Intermediate Docker — DataCamp [Complete]

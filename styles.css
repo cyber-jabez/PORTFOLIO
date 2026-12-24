@@ -1772,6 +1772,55 @@ section {
   transform: translateY(-2px);
 }
 
+.skill-chip-verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  border-color: var(--scarlet-dim);
+  transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.skill-chip-verified::after {
+  content: '↗';
+  font-family: var(--mono);
+  font-size: 0.72em;
+  color: var(--scarlet);
+  opacity: 0.85;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.skill-chip-verified:hover {
+  background: var(--scarlet-dim);
+  border-color: var(--scarlet);
+  color: var(--ink);
+  transform: translateY(-2px);
+}
+
+.skill-chip-verified:hover::after {
+  transform: translate(1px, -1px);
+  opacity: 1;
+}
+
+.skills-credly-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.credly-arrow-key {
+  color: var(--scarlet);
+}
+
 /* ===== Certifications ===== */
 .secplus-spotlight {
   position: relative;

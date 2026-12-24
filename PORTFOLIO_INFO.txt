@@ -31,7 +31,7 @@
 - **Academic Standing**: Second-year B.Tech Student
 - **CGPA**: `8.38 / 10.0`
 - **CTF Placements**: `02` (Inter-College Runner-up & National Top 5)
-- **Certifications**: `09 Completed` (`09`)
+- **Certifications**: `12 Completed` (`12`)
 - **Graduating Year**: `2029`
 
 ---
@@ -126,7 +126,8 @@
 
 7. **Introduction to Cybersecurity**  
    - Issuer: Cisco Networking Academy  
-   - Status: Complete & Verified
+   - Status: Complete  
+   - Credential Link: [Verify on Credly](https://www.credly.com/badges/781419b4-dc2f-4bbc-856c-b3b11b4e18f3/public_url)
 
 8. **Cybersecurity Analyst Internship Certificate**  
    - Issuer: ZyrOps LLP  
@@ -137,6 +138,21 @@
    - Issuer: CompTIA  
    - Status: Complete  
    - Credential Link: [Verify on Credly](https://www.credly.com/badges/4cfb3ef6-f546-4d59-8234-ff675f6b4f89/public_url)
+
+10. **Generative AI Leader Certification**  
+    - Issuer: Google Cloud  
+    - Status: Complete  
+    - Credential Link: [Verify on Credly](https://www.credly.com/badges/77bb3797-81dd-4842-b4b3-5afbbced0910/public_url)
+
+11. **Prompt Design in Vertex AI Skill Badge**  
+    - Issuer: Google Cloud  
+    - Status: Complete  
+    - Credential Link: [Verify on Credly](https://www.credly.com/badges/f2bf9199-ffee-4c3d-a315-6f59f2522d5d/public_url)
+
+12. **Artificial Intelligence Fundamentals**  
+    - Issuer: IBM SkillsBuild  
+    - Status: Complete  
+    - Credential Link: [Verify on Credly](https://www.credly.com/badges/ba9a74d4-8fa7-46ff-8499-d6665c96eb01/public_url)
 
 ---
 
