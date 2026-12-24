@@ -5929,6 +5929,37 @@ body {
     padding-bottom: 32px !important;
   }
 
+  /* Sub-page heroes (experience, projects, skills, contact) — compact above the fold */
+  .page-hero {
+    min-height: auto;
+    padding: 92px max(18px, env(safe-area-inset-right)) 24px max(18px, env(safe-area-inset-left));
+  }
+
+  .page-hero .kicker {
+    font-size: 10.5px;
+    margin-bottom: 10px;
+  }
+
+  .page-hero h1 {
+    font-size: clamp(2rem, 9.5vw, 2.7rem);
+    line-height: 1.02;
+  }
+
+  .page-hero p {
+    font-size: 0.94rem;
+    line-height: 1.5;
+    margin-top: 10px;
+  }
+
+  .next-link {
+    padding: 28px max(18px, env(safe-area-inset-right)) 28px max(18px, env(safe-area-inset-left));
+  }
+
+  .next-link .ttl {
+    font-size: 1.45rem;
+    margin-top: 4px;
+  }
+
   /* Compact vertical rhythm across all sections (desktop untouched) */
   section {
     max-width: 100%;
