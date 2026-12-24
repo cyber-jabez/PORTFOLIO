@@ -312,9 +312,10 @@ footer {
 
 @media (max-width: 640px) {
   #hero {
-    min-height: auto !important;
-    justify-content: flex-start !important;
-    padding: 88px 18px 28px !important;
+    min-height: 100svh !important;
+    justify-content: flex-end !important;
+    padding: 0 18px max(24px, env(safe-area-inset-bottom)) !important;
+    box-sizing: border-box;
   }
 
   #hero .hero-inner {
