@@ -162,65 +162,6 @@
   background: radial-gradient(circle at 75% 25%, #FEE2E2 0%, #FEF3C7 38%, #ECFDF5 72%, #F3F7F5 100%) !important;
 }
 
-[data-theme="dark"] .btn.primary,
-[data-theme="dark"] .footer-cta-btn {
-  background: linear-gradient(135deg, #D62828 0%, #B91C1C 60%, #991B1B 100%);
-  border-color: rgba(245, 158, 11, 0.45);
-  color: #FFFFFF;
-  box-shadow: 0 4px 20px rgba(214, 40, 40, 0.35), 0 0 14px rgba(245, 158, 11, 0.18);
-}
-
-[data-theme="dark"] .btn.primary:hover {
-  color: #0B1912;
-}
-
-[data-theme="dark"] .brand-mark svg polygon {
-  stroke: #F59E0B;
-}
-
-[data-theme="dark"] .brand-mark svg rect:nth-child(2) {
-  stroke: rgba(245, 158, 11, 0.6);
-}
-
-[data-theme="dark"] .footer-action-pill {
-  border-color: rgba(245, 158, 11, 0.35);
-  background: rgba(6, 20, 12, 0.72);
-}
-
-[data-theme="dark"] .footer-action-pill .pill-dot {
-  background: #10B981;
-  box-shadow: 0 0 10px #10B981;
-}
-
-/* Christmas Video-Masked Giant Footer Typography */
-[data-theme="dark"] .giant-name-wrapper {
-  filter: drop-shadow(0 8px 34px rgba(214, 40, 40, 0.65)) drop-shadow(0 0 22px rgba(245, 158, 11, 0.42));
-}
-
-[data-theme="dark"] .giant-name-video-wrap::after {
-  background: linear-gradient(135deg, #064E3B 0%, #B91C1C 38%, #D62828 62%, #F59E0B 86%, #FDE68A 100%);
-  mix-blend-mode: color;
-  opacity: 0.94;
-}
-
-[data-theme="dark"] .giant-name-video {
-  filter: invert(1) contrast(1.4) brightness(0.86) saturate(0.2);
-}
-
-[data-theme="light"] .giant-name-wrapper {
-  filter: drop-shadow(0 10px 26px rgba(185, 28, 28, 0.32)) drop-shadow(0 4px 16px rgba(6, 78, 59, 0.24));
-}
-
-[data-theme="light"] .giant-name-video-wrap::after {
-  background: linear-gradient(135deg, #065F46 0%, #D97706 38%, #B91C1C 74%, #064E3B 100%);
-  mix-blend-mode: color;
-  opacity: 0.92;
-}
-
-[data-theme="light"] .giant-name-video {
-  filter: contrast(1.42) brightness(0.76) saturate(0.28);
-}
-
 /* Reduced Motion Respect */
 @media (prefers-reduced-motion: reduce) {
   #christmasSnowCanvas,

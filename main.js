@@ -598,7 +598,7 @@ function initNav() {
     if (e.key === 'Escape' && menuOpen) toggleMenu(false);
   });
 
-  // Active section tracking via ScrollTrigger
+  // Active section tracking via live viewport positions (immune to GSAP pin & iframe height shifts)
   const sectionMapping = [
     { trigger: '#hero', href: '#hero' },
     { trigger: '#profile', href: '#profile' },
@@ -610,25 +610,71 @@ function initNav() {
     { trigger: '#contact', href: '#contact' }
   ];
 
-  sectionMapping.forEach(({ trigger, href }) => {
-    const el = document.querySelector(trigger);
-    if (!el) return;
+  const trackedSections = sectionMapping
+    .map(({ trigger, href }) => ({ el: document.querySelector(trigger), href }))
+    .filter(({ el }) => Boolean(el));
 
-    ScrollTrigger.create({
-      trigger: el,
-      start: 'top 50%',
-      end: 'bottom 50%',
-      onEnter: () => setActive(href),
-      onEnterBack: () => setActive(href)
-    });
-  });
+  let currentActiveHref = null;
+  let spyTicking = false;
 
   function setActive(activeHref) {
+    if (activeHref === currentActiveHref) return;
+    currentActiveHref = activeHref;
     allNavLinks.forEach(link => {
       const isTarget = link.getAttribute('href') === activeHref;
       link.classList.toggle('active', isTarget);
     });
   }
+
+  function updateActiveNav() {
+    spyTicking = false;
+    if (!trackedSections.length) return;
+
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight = document.documentElement.scrollHeight;
+    const winHeight = window.innerHeight;
+
+    // Top of page -> Home
+    if (scrollTop < 40) {
+      setActive('#hero');
+      return;
+    }
+
+    // Bottom of page -> Contact
+    if (scrollTop + winHeight >= docHeight - 60) {
+      setActive('#contact');
+      return;
+    }
+
+    // Pick the last section whose top has crossed the reading line (35% down viewport)
+    const triggerLine = winHeight * 0.35;
+    let activeHref = trackedSections[0].href;
+
+    for (let i = 0; i < trackedSections.length; i++) {
+      const rect = trackedSections[i].el.getBoundingClientRect();
+      if (rect.top <= triggerLine) {
+        activeHref = trackedSections[i].href;
+      } else {
+        break;
+      }
+    }
+
+    setActive(activeHref);
+  }
+
+  function scheduleNavSpy() {
+    if (spyTicking) return;
+    spyTicking = true;
+    requestAnimationFrame(updateActiveNav);
+  }
+
+  window.addEventListener('scroll', scheduleNavSpy, { passive: true });
+  window.addEventListener('resize', scheduleNavSpy, { passive: true });
+  window.addEventListener('load', updateActiveNav);
+  if (window.lenis && typeof window.lenis.on === 'function') {
+    window.lenis.on('scroll', scheduleNavSpy);
+  }
+  updateActiveNav();
 }
 
 /* ============ Project Detail Modal ============ */
@@ -848,9 +894,7 @@ function initCustomCursor() {
 
     if (!isVisible) {
       isVisible = true;
-      if (!isOverInteractive) {
-        gsap.to(dot, { opacity: 1, duration: 0.2, overwrite: 'auto' });
-      }
+      gsap.to(dot, { opacity: 1, duration: 0.2, overwrite: 'auto' });
     }
 
     setDotX(e.clientX);
@@ -865,9 +909,7 @@ function initCustomCursor() {
   const onMouseEnter = () => {
     if (!isLaptopOrDesktop()) return;
     isVisible = true;
-    if (!isOverInteractive) {
-      gsap.to(dot, { opacity: 1, duration: 0.2, overwrite: 'auto' });
-    }
+    gsap.to(dot, { opacity: 1, duration: 0.2, overwrite: 'auto' });
   };
 
   window.addEventListener('pointermove', onPointerMove, { passive: true });
@@ -895,9 +937,9 @@ function initCustomCursor() {
     }
   });
 
-  // Click feedback on background
+  // Click feedback
   document.addEventListener('mousedown', () => {
-    if (!isLaptopOrDesktop() || isOverInteractive) return;
+    if (!isLaptopOrDesktop()) return;
     dot.classList.add('cursor-active');
   });
 
@@ -1099,7 +1141,7 @@ function initCinematicFooterTypography(footer) {
   const THEME_VIDEOS = {
     dark: 'assets/cinematic/light.mp4',
     light: 'assets/cinematic/light.mp4',
-    purple: 'assets/cinematic/purple.mp4'
+    purple: 'assets/cinematic/light.mp4'
   };
 
   function getActiveTheme() {

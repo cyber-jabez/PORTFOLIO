@@ -33,6 +33,9 @@
   --scarlet: #E8EDF2;
   --scarlet-dim: rgba(232, 237, 242, 0.12);
   --scarlet-glow: rgba(232, 237, 242, 0.22);
+  --accent-red: #D9382C;
+  --accent-red-dim: rgba(217, 56, 44, 0.22);
+  --accent-red-glow: rgba(217, 56, 44, 0.45);
   --line: rgba(244, 243, 240, 0.11);
   --modal-bg: #0b0c10;
   --card-border: rgba(244, 243, 240, 0.10);
@@ -51,6 +54,9 @@
   --scarlet: #181B20;
   --scarlet-dim: rgba(24, 27, 32, 0.09);
   --scarlet-glow: rgba(24, 27, 32, 0.16);
+  --accent-red: #B8291F;
+  --accent-red-dim: rgba(184, 41, 31, 0.18);
+  --accent-red-glow: rgba(184, 41, 31, 0.35);
   --line: rgba(11, 12, 14, 0.10);
   --modal-bg: #F0F0EC;
   --card-border: rgba(11, 12, 14, 0.10);
@@ -69,6 +75,9 @@
   --scarlet: #C4A8FF;
   --scarlet-dim: rgba(196, 168, 255, 0.14);
   --scarlet-glow: rgba(196, 168, 255, 0.24);
+  --accent-red: #C83E6B;
+  --accent-red-dim: rgba(200, 62, 107, 0.22);
+  --accent-red-glow: rgba(200, 62, 107, 0.42);
   --line: rgba(245, 242, 251, 0.11);
   --modal-bg: #0E091A;
   --card-border: rgba(196, 168, 255, 0.12);

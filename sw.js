@@ -2,7 +2,7 @@
    Jabez Gabrielraj Portfolio - Service Worker (Offline Resilience & PWA)
    ========================================================================== */
 
-const CACHE_NAME = 'jgr-offline-v17.4';
+const CACHE_NAME = 'jgr-offline-v18.5';
 
 const OFFLINE_URL = 'offline.html';
 
@@ -10,10 +10,10 @@ const PRECACHE_ASSETS = [
   './',
   './index.html',
   './offline.html',
-  './styles.css?v=5.7',
-  './christmas.css?v=1.6',
-  './monolith.css?v=1.0',
-  './main.js?v=5.4',
+  './styles.css?v=6.5',
+  './christmas.css?v=1.8',
+  './monolith.css?v=1.1',
+  './main.js?v=5.7',
   './src/scene/MonolithScene.js?v=1.0',
   './christmas.js?v=1.6',
   './grainient.js',
