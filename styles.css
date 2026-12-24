@@ -3842,9 +3842,9 @@ body.loading-lock {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #27C93F;
-  box-shadow: 0 0 8px rgba(39, 201, 63, 0.85);
-  animation: pulseGreen 2s infinite ease-in-out;
+  background: var(--accent-red, #D9382C);
+  box-shadow: 0 0 8px var(--accent-red-glow, rgba(217, 56, 44, 0.45));
+  animation: pulseScarlet 2s infinite ease-in-out;
   flex-shrink: 0;
 }
 
@@ -6199,10 +6199,11 @@ body {
   }
 
   #backTop {
-    right: max(16px, env(safe-area-inset-right));
-    bottom: max(18px, env(safe-area-inset-bottom));
-    width: 44px;
-    height: 44px;
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(14px, env(safe-area-inset-bottom));
+    width: 40px;
+    height: 40px;
+    opacity: 0.92;
   }
 
   /* Prevent iOS Safari auto-zoom on input focus */
