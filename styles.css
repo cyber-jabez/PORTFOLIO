@@ -6419,8 +6419,8 @@ body {
   width: 7px;
   height: 7px;
   border-radius: 1.5px;
-  background: rgba(244, 243, 240, 0.08);
-  border: 1px solid rgba(244, 243, 240, 0.06);
+  background: rgba(244, 243, 240, 0.09);
+  border: 1px solid rgba(244, 243, 240, 0.07);
   transition: transform 0.15s ease, background-color 0.2s ease;
 }
 
@@ -6428,27 +6428,27 @@ body {
   transform: scale(1.35);
 }
 
-.gh-cell.lvl-1 { background: rgba(232, 237, 242, 0.26); border-color: transparent; }
-.gh-cell.lvl-2 { background: rgba(232, 237, 242, 0.52); border-color: transparent; }
-.gh-cell.lvl-3 { background: rgba(232, 237, 242, 0.84); border-color: transparent; }
+.gh-cell.lvl-1 { background: rgba(217, 56, 44, 0.24); border-color: transparent; }
+.gh-cell.lvl-2 { background: rgba(217, 56, 44, 0.48); border-color: transparent; }
+.gh-cell.lvl-3 { background: rgba(217, 56, 44, 0.76); border-color: transparent; }
 .gh-cell.lvl-4 { background: var(--accent-red, #D9382C); border-color: transparent; box-shadow: 0 0 6px var(--accent-red-glow, rgba(217, 56, 44, 0.45)); }
 
 [data-theme="light"] .gh-cell {
-  background: rgba(11, 12, 14, 0.07);
-  border-color: rgba(11, 12, 14, 0.06);
+  background: rgba(11, 12, 14, 0.08);
+  border-color: rgba(11, 12, 14, 0.07);
 }
-[data-theme="light"] .gh-cell.lvl-1 { background: rgba(24, 27, 32, 0.24); }
-[data-theme="light"] .gh-cell.lvl-2 { background: rgba(24, 27, 32, 0.50); }
-[data-theme="light"] .gh-cell.lvl-3 { background: rgba(24, 27, 32, 0.82); }
+[data-theme="light"] .gh-cell.lvl-1 { background: rgba(184, 41, 31, 0.20); border-color: transparent; }
+[data-theme="light"] .gh-cell.lvl-2 { background: rgba(184, 41, 31, 0.44); border-color: transparent; }
+[data-theme="light"] .gh-cell.lvl-3 { background: rgba(184, 41, 31, 0.72); border-color: transparent; }
 [data-theme="light"] .gh-cell.lvl-4 { background: var(--accent-red, #B8291F); border-color: transparent; box-shadow: 0 0 6px var(--accent-red-glow, rgba(184, 41, 31, 0.35)); }
 
 [data-theme="purple"] .gh-cell {
-  background: rgba(196, 168, 255, 0.09);
+  background: rgba(196, 168, 255, 0.10);
   border-color: rgba(196, 168, 255, 0.08);
 }
-[data-theme="purple"] .gh-cell.lvl-1 { background: rgba(196, 168, 255, 0.28); }
-[data-theme="purple"] .gh-cell.lvl-2 { background: rgba(196, 168, 255, 0.56); }
-[data-theme="purple"] .gh-cell.lvl-3 { background: rgba(196, 168, 255, 0.88); }
+[data-theme="purple"] .gh-cell.lvl-1 { background: rgba(200, 62, 107, 0.25); border-color: transparent; }
+[data-theme="purple"] .gh-cell.lvl-2 { background: rgba(200, 62, 107, 0.50); border-color: transparent; }
+[data-theme="purple"] .gh-cell.lvl-3 { background: rgba(200, 62, 107, 0.78); border-color: transparent; }
 [data-theme="purple"] .gh-cell.lvl-4 { background: var(--accent-red, #C83E6B); border-color: transparent; box-shadow: 0 0 6px var(--accent-red-glow, rgba(200, 62, 107, 0.42)); }
 
 .gh-pulse-text strong {
