@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <script>
     // Dynamically calculate and set base href to ensure CSS, JS, icons, and links resolve
     // on root domain (cyber-jabez.github.io/offline.html), subpaths (cyber-jabez.github.io/PORTFOLIO/...), and localhost
@@ -52,9 +52,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,600;9..144,900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=5.5">
-  <link rel="stylesheet" href="christmas.css?v=1.4">
+    rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="styles.css?v=7.1">
+  <link rel="stylesheet" href="monolith.css?v=1.6">
   <script>
     (function () { try { var t = localStorage.getItem('portfolio-theme'); var theme = (t === 'light' || t === 'dark') ? t : 'dark'; document.documentElement.setAttribute('data-theme', theme); document.documentElement.style.colorScheme = theme; } catch (e) { } })();
   </script>
@@ -129,10 +129,10 @@
         <circle class="radar-circle radar-c2" cx="50" cy="50" r="32" stroke="currentColor" stroke-dasharray="2 3" stroke-opacity="0.4" stroke-width="1.5" />
         <circle class="radar-circle radar-c3" cx="50" cy="50" r="20" stroke="currentColor" stroke-opacity="0.6" stroke-width="2" />
         <!-- Severed Uplink Diagonal Strike -->
-        <path d="M20 20 L80 80" stroke="#E8271A" stroke-width="3" stroke-linecap="round" />
+        <path d="M20 20 L80 80" stroke="var(--accent-red, #D9382C)" stroke-width="3" stroke-linecap="round" />
         <!-- Antenna / Signal Node -->
         <path d="M34 68 L50 36 L66 68" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-        <circle cx="50" cy="36" r="4.5" fill="#E8271A" />
+        <circle cx="50" cy="36" r="4.5" fill="var(--accent-red, #D9382C)" />
       </svg>
     </div>
 
@@ -497,7 +497,6 @@
       updateProbeTimestamp();
     })();
   </script>
-  <script src="christmas.js?v=1.3"></script>
 </body>
 
 </html>
