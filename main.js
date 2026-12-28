@@ -1169,7 +1169,7 @@ function initCinematicFooterTypography(footer) {
     videoEl.playsInline = true;
     videoEl.loop = true;
     videoEl.autoplay = true;
-    videoEl.preload = 'none';
+    videoEl.preload = 'auto';
     videoEl.poster = 'assets/cinematic/poster.webp';
 
     maskSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -1348,7 +1348,21 @@ function initCinematicFooterTypography(footer) {
     resizeObserver.observe(giantTrack);
   }
 
-  // IntersectionObserver to guarantee video pauses outside viewport
+  // Preload footer video immediately after initial page load so scrolling down is instant & lag-free
+  const warmFooterVideo = () => {
+    ensureVideoSource(currentTheme);
+  };
+  if (document.readyState === 'complete') {
+    if ('requestIdleCallback' in window) requestIdleCallback(warmFooterVideo, { timeout: 1000 });
+    else setTimeout(warmFooterVideo, 300);
+  } else {
+    window.addEventListener('load', () => {
+      if ('requestIdleCallback' in window) requestIdleCallback(warmFooterVideo, { timeout: 1000 });
+      else setTimeout(warmFooterVideo, 300);
+    }, { once: true });
+  }
+
+  // IntersectionObserver to start playback ahead of viewport and pause outside viewport
   let io = null;
   if (typeof IntersectionObserver !== 'undefined') {
     io = new IntersectionObserver(
@@ -1362,7 +1376,7 @@ function initCinematicFooterTypography(footer) {
           }
         });
       },
-      { rootMargin: '120px 0px 120px 0px', threshold: 0.01 }
+      { rootMargin: '600px 0px 600px 0px', threshold: 0.01 }
     );
     io.observe(giantWrapper);
   }
