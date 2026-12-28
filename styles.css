@@ -6440,6 +6440,7 @@ body {
 [data-theme="light"] .gh-cell.lvl-1 { background: rgba(24, 27, 32, 0.24); }
 [data-theme="light"] .gh-cell.lvl-2 { background: rgba(24, 27, 32, 0.50); }
 [data-theme="light"] .gh-cell.lvl-3 { background: rgba(24, 27, 32, 0.82); }
+[data-theme="light"] .gh-cell.lvl-4 { background: var(--accent-red, #B8291F); border-color: transparent; box-shadow: 0 0 6px var(--accent-red-glow, rgba(184, 41, 31, 0.35)); }
 
 [data-theme="purple"] .gh-cell {
   background: rgba(196, 168, 255, 0.09);
@@ -6448,6 +6449,7 @@ body {
 [data-theme="purple"] .gh-cell.lvl-1 { background: rgba(196, 168, 255, 0.28); }
 [data-theme="purple"] .gh-cell.lvl-2 { background: rgba(196, 168, 255, 0.56); }
 [data-theme="purple"] .gh-cell.lvl-3 { background: rgba(196, 168, 255, 0.88); }
+[data-theme="purple"] .gh-cell.lvl-4 { background: var(--accent-red, #C83E6B); border-color: transparent; box-shadow: 0 0 6px var(--accent-red-glow, rgba(200, 62, 107, 0.42)); }
 
 .gh-pulse-text strong {
   color: var(--ink);
