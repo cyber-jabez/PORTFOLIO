@@ -1772,6 +1772,82 @@ function initUxUtilities() {
   });
 }
 
+/* ============ Minimal 1-Line Live GitHub Pulse ============ */
+function initGitHubPulse() {
+  const textEl = document.getElementById('githubPulseText');
+  if (!textEl) return;
+
+  const CACHE_KEY = 'jgr_gh_pulse_v1';
+  const CACHE_TTL = 15 * 60 * 1000;
+
+  const timeAgo = (iso) => {
+    const diffSec = Math.max(1, Math.floor((Date.now() - new Date(iso).getTime()) / 1000));
+    if (diffSec < 60) return 'just now';
+    const m = Math.floor(diffSec / 60);
+    if (m < 60) return `${m}m ago`;
+    const h = Math.floor(m / 60);
+    if (h < 24) return `${h}h ago`;
+    const d = Math.floor(h / 24);
+    return `${d}d ago`;
+  };
+
+  const escapeHtml = (str) => String(str).replace(/[&<>"']/g, (c) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+
+  const renderPulse = (data) => {
+    if (!data || !data.repos) return;
+    const parts = [`GITHUB // <strong>${Number(data.repos)} PUBLIC REPOS</strong>`];
+    if (data.lastRepo && data.lastAt) {
+      const shortRepo = escapeHtml(data.lastRepo.replace(/^cyber-jabez\//, ''));
+      const repoUrl = `https://github.com/${encodeURIComponent('cyber-jabez')}/${encodeURIComponent(data.lastRepo.replace(/^cyber-jabez\//, ''))}`;
+      parts.push(`LAST PUSH <strong>${escapeHtml(timeAgo(data.lastAt))}</strong> (<a href="${repoUrl}" target="_blank" rel="noopener noreferrer">${shortRepo}</a>)`);
+    }
+    textEl.innerHTML = parts.join(' · ');
+  };
+
+  try {
+    const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+    if (cached && cached.ts && (Date.now() - cached.ts) < CACHE_TTL) {
+      renderPulse(cached.data);
+      return;
+    }
+  } catch {}
+
+  const fetchPulse = async () => {
+    if (!navigator.onLine) return;
+    try {
+      const [userRes, evRes] = await Promise.all([
+        fetch('https://api.github.com/users/cyber-jabez'),
+        fetch('https://api.github.com/users/cyber-jabez/events/public?per_page=10')
+      ]);
+      if (!userRes.ok) return;
+      const user = await userRes.json();
+      let lastRepo = null;
+      let lastAt = null;
+      if (evRes.ok) {
+        const events = await evRes.json();
+        const push = Array.isArray(events) && (events.find((e) => e.type === 'PushEvent') || events[0]);
+        if (push && push.repo) {
+          lastRepo = push.repo.name;
+          lastAt = push.created_at;
+        }
+      }
+      const data = { repos: user.public_repos, lastRepo, lastAt };
+      renderPulse(data);
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data })); } catch {}
+    } catch {}
+  };
+
+  window.addEventListener('load', () => {
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(fetchPulse, { timeout: 1500 });
+    } else {
+      setTimeout(fetchPulse, 700);
+    }
+  }, { once: true });
+}
+
 /* ============ Main Boot Sequence ============ */
 function boot() {
   initServiceWorker();
@@ -1779,6 +1855,7 @@ function boot() {
   initDynamicGreeting();
   initLiveIstClock();
   initUxUtilities();
+  initGitHubPulse();
   const main = document.querySelector('main');
   if (main) gsap.set(main, { opacity: 1 });
 
