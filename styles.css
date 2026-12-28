@@ -6242,3 +6242,130 @@ body {
     flex-wrap: wrap;
   }
 }
+
+/* ==========================================================================
+   Minimalist Swiss Editorial Offline & 404 Layout
+   ========================================================================== */
+.minimal-error-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(96px, 14vh, 132px) clamp(20px, 5vw, 48px) 48px;
+}
+
+.minimal-error-card {
+  width: 100%;
+  max-width: 560px;
+}
+
+.minimal-error-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-bottom: 18px;
+}
+
+.minimal-error-eyebrow .status-indicator {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-red, #D9382C);
+  box-shadow: 0 0 8px var(--accent-red-glow, rgba(217, 56, 44, 0.45));
+  flex-shrink: 0;
+}
+
+.minimal-error-eyebrow .status-indicator.online {
+  background: #27C93F;
+  box-shadow: 0 0 8px rgba(39, 201, 63, 0.6);
+}
+
+.minimal-error-title {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(2.6rem, 6vw, 4.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+
+.minimal-error-desc {
+  font-family: var(--sans);
+  font-size: clamp(0.95rem, 1.15vw, 1.05rem);
+  line-height: 1.6;
+  color: var(--dim);
+  max-width: 44ch;
+  margin-bottom: 28px;
+}
+
+.minimal-error-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px 20px;
+  padding: 16px 0;
+  margin-bottom: 28px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.minimal-error-meta > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.minimal-error-meta .k {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.minimal-error-meta .v {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.minimal-error-meta .v.accent {
+  color: var(--accent-red, var(--scarlet));
+}
+
+.minimal-error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.minimal-error-actions .btn {
+  min-height: 44px;
+  padding: 12px 22px;
+  font-size: 11.5px;
+}
+
+@media (max-width: 560px) {
+  .minimal-error-meta {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .minimal-error-actions {
+    flex-direction: column;
+  }
+
+  .minimal-error-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
