@@ -540,7 +540,7 @@ function normalizeTheme(t) {
       } else {
         bootScene();
       }
-    }, 650);
+    }, 1350);
   };
 
   if (document.readyState === 'complete') {

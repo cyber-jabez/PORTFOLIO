@@ -83,24 +83,48 @@ function pageIntro() {
     return;
   }
 
-  const tl = gsap.timeline({ delay: 0.06 });
-  tl.from('header', { y: -20, opacity: 0, duration: 0.72, ease: 'power3.out' }, 0);
-
-  document.querySelectorAll('#hero .eyebrow').forEach(el => {
-    tl.from(el, { y: 16, opacity: 0, duration: 0.65, ease: 'power3.out' }, 0.12);
-  });
-
-  // Hero name: natural editorial settle while keeping LCP text visible
-  tl.fromTo('.hero-name .word-mask span',
-    { y: 24 },
-    { y: 0, opacity: 1, duration: 0.88, ease: 'power3.out', stagger: 0.14 },
-    0.16
+  const tl = gsap.timeline({ delay: 0.04, defaults: { force3D: true, overwrite: 'auto' } });
+  tl.fromTo('header',
+    { y: -16, opacity: 0 },
+    { y: 0, opacity: 1, duration: 0.65, ease: 'power2.out' },
+    0
   );
 
-  tl.from('#hero .hero-tagline', { y: 16, opacity: 0, duration: 0.65, ease: 'power3.out' }, 0.42)
-    .from('#hero .hero-role', { y: 14, opacity: 0, duration: 0.65, ease: 'power3.out' }, 0.5)
-    .from('.hero-actions .btn', { y: 14, opacity: 0, duration: 0.55, stagger: 0.09, ease: 'power3.out' }, 0.58)
-    .from('.scroll-cue', { opacity: 0, duration: 0.65, ease: 'power2.out' }, 0.75);
+  document.querySelectorAll('#hero .eyebrow').forEach(el => {
+    tl.fromTo(el,
+      { y: 12, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.6, ease: 'power2.out' },
+      0.08
+    );
+  });
+
+  // Hero name: GPU-composited smooth glide (no layout/paint jitter)
+  tl.fromTo('.hero-name .word-mask span',
+    { y: 18 },
+    { y: 0, opacity: 1, duration: 0.78, ease: 'power2.out', stagger: 0.1 },
+    0.12
+  );
+
+  tl.fromTo('#hero .hero-tagline',
+    { y: 12, opacity: 0 },
+    { y: 0, opacity: 1, duration: 0.58, ease: 'power2.out' },
+    0.34
+  )
+    .fromTo('#hero .hero-role',
+      { y: 10, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.58, ease: 'power2.out' },
+      0.42
+    )
+    .fromTo('.hero-actions .btn',
+      { y: 10, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.5, stagger: 0.07, ease: 'power2.out' },
+      0.5
+    )
+    .fromTo('.scroll-cue',
+      { opacity: 0 },
+      { opacity: 1, duration: 0.55, ease: 'power2.out' },
+      0.66
+    );
 }
 
 /* ============ Section 03: Horizontal Pinned Projects Reel ============ */
@@ -1571,11 +1595,11 @@ function initPreloader(onComplete) {
     });
 
     exitTl
-      .to(content, { opacity: 0, y: -14, duration: 0.24, ease: 'power2.in' })
-      .to(preloader, { yPercent: -100, duration: 0.56, ease: 'power3.inOut' }, '-=0.06')
+      .to(content, { opacity: 0, y: -12, duration: 0.22, ease: 'power2.in', force3D: true })
+      .to(preloader, { yPercent: -100, duration: 0.5, ease: 'power3.inOut', force3D: true }, '-=0.05')
       .add(() => {
         if (onComplete) onComplete();
-      }, '-=0.2');
+      });
   };
 
   // Skip instantly on click or keyboard press
