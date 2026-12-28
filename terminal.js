@@ -242,6 +242,7 @@ Tip: Try typing 'matrix' for cyber visualizer, or 'theme light' / 'theme dark' /
     modal.setAttribute('aria-modal', 'true');
     modal.setAttribute('aria-label', 'Interactive Security Terminal');
     modal.setAttribute('aria-hidden', 'true');
+    modal.inert = true;
     modal.setAttribute('data-lenis-prevent', 'true');
 
     modal.innerHTML = `
@@ -354,6 +355,7 @@ Tip: Try typing 'matrix' for cyber visualizer, or 'theme light' / 'theme dark' /
     if (!terminalModal) createTerminalDOM();
     lastFocusedEl = document.activeElement;
     terminalModal.classList.add('open');
+    terminalModal.inert = false;
     terminalModal.setAttribute('aria-hidden', 'false');
     document.body.classList.add('terminal-active');
     if (window.lenis && typeof window.lenis.stop === 'function') {
@@ -373,6 +375,7 @@ Tip: Try typing 'matrix' for cyber visualizer, or 'theme light' / 'theme dark' /
     if (!terminalModal) return;
     clearActiveIntervals();
     terminalModal.classList.remove('open');
+    terminalModal.inert = true;
     terminalModal.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('terminal-active');
     if (window.lenis && typeof window.lenis.start === 'function') {

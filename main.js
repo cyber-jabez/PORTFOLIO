@@ -58,10 +58,9 @@ function initTextSplit() {
     yPercent: 110
   });
   gsap.set('.hero-name .word-mask span', {
-    yPercent: 125,
-    opacity: 0,
-    rotateX: 14,
-    transformOrigin: '50% 100%'
+    yPercent: 0,
+    opacity: 1,
+    rotateX: 0
   });
 }
 initTextSplit();
@@ -91,15 +90,12 @@ function pageIntro() {
     tl.from(el, { y: 18, opacity: 0, duration: 0.5, ease: 'power3.out' }, 0.12);
   });
 
-  // Hero name: cinematic word-by-word reveal
-  tl.to('.hero-name .word-mask span', {
-    yPercent: 0,
-    opacity: 1,
-    rotateX: 0,
-    duration: 0.95,
-    ease: 'power3.out',
-    stagger: 0.2
-  }, 0.22);
+  // Hero name: subtle upward settle without hiding LCP text at opacity: 0
+  tl.fromTo('.hero-name .word-mask span',
+    { y: 12 },
+    { y: 0, opacity: 1, duration: 0.65, ease: 'power3.out', stagger: 0.1 },
+    0.05
+  );
 
   tl.from('#hero .hero-role', { y: 16, opacity: 0, duration: 0.6, ease: 'power3.out' }, '-=0.45')
     .from('.hero-actions .btn', { y: 14, opacity: 0, duration: 0.45, stagger: 0.08, ease: 'power3.out' }, '-=0.35')
@@ -712,6 +708,7 @@ function initModal() {
     }
 
     overlay.classList.add('open');
+    overlay.inert = false;
     overlay.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
     if (lenis) lenis.stop();
@@ -721,6 +718,7 @@ function initModal() {
 
   function closeModal() {
     overlay.classList.remove('open');
+    overlay.inert = true;
     overlay.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
     if (lenis) lenis.start();
@@ -1558,11 +1556,11 @@ function initPreloader(onComplete) {
     });
 
     exitTl
-      .to(content, { opacity: 0, y: -16, duration: 0.25, ease: 'power2.in' })
-      .to(preloader, { yPercent: -100, duration: 0.65, ease: 'power4.inOut' }, '-=0.05')
+      .to(content, { opacity: 0, y: -12, duration: 0.16, ease: 'power2.in' })
+      .to(preloader, { yPercent: -100, duration: 0.36, ease: 'power4.inOut' }, '-=0.04')
       .add(() => {
         if (onComplete) onComplete();
-      }, '-=0.18');
+      }, '-=0.14');
   };
 
   // Skip instantly on click or keyboard press
@@ -1580,14 +1578,14 @@ function initPreloader(onComplete) {
 
   if (shield) {
     introTl.fromTo(shield,
-      { scale: 0.82, opacity: 0 },
-      { scale: 1, opacity: 1, duration: 0.45, ease: 'back.out(1.5)' }
+      { scale: 0.88, opacity: 0 },
+      { scale: 1, opacity: 1, duration: 0.22, ease: 'back.out(1.4)' }
     );
   }
 
   introTl.to(progressObj, {
     value: 100,
-    duration: 0.55,
+    duration: 0.32,
     ease: 'power2.inOut',
     onUpdate: () => {
       const val = Math.round(progressObj.value);
@@ -1604,12 +1602,12 @@ function initPreloader(onComplete) {
       }
     },
     onComplete: () => {
-      setTimeout(dismiss, 80);
+      setTimeout(dismiss, 30);
     }
-  }, '-=0.15');
+  }, '-=0.1');
 
-  // Failsafe auto-dismiss after 0.9s
-  setTimeout(dismiss, 900);
+  // Failsafe auto-dismiss after 0.42s
+  setTimeout(dismiss, 420);
 }
 
 /* ============ Service Worker Registration (Offline Resilience) ============ */

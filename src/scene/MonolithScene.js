@@ -87,6 +87,8 @@ function normalizeTheme(t) {
   const initSz = getSize();
   const isMobile = initSz.w <= 900;
 
+  function bootScene() {
+
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2.0));
   renderer.setSize(initSz.w, initSz.h);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -208,7 +210,7 @@ function normalizeTheme(t) {
   };
 
   // Sculpted high-resolution liquid-metal torus knot
-  const liquidGeo = new THREE.TorusKnotGeometry(1.42, 0.44, isMobile ? 160 : 260, isMobile ? 36 : 56, 2, 3);
+  const liquidGeo = new THREE.TorusKnotGeometry(1.42, 0.44, isMobile ? 112 : 240, isMobile ? 24 : 48, 2, 3);
   const liquidMat = new THREE.ShaderMaterial({
     uniforms: chromeUniforms,
     vertexShader: /* glsl */ `
@@ -529,4 +531,21 @@ function normalizeTheme(t) {
     renderer.dispose();
     if (renderer.domElement.parentNode === mount) mount.removeChild(renderer.domElement);
   };
+  } // end bootScene
+
+  const startAfterLoad = () => {
+    setTimeout(() => {
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(() => bootScene(), { timeout: 600 });
+      } else {
+        bootScene();
+      }
+    }, 650);
+  };
+
+  if (document.readyState === 'complete') {
+    startAfterLoad();
+  } else {
+    window.addEventListener('load', startAfterLoad, { once: true });
+  }
 })();
