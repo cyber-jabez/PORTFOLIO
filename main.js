@@ -1772,39 +1772,29 @@ function initUxUtilities() {
   });
 }
 
-/* ============ Minimal 1-Line Live GitHub Contribution Graph ============ */
+/* ============ Minimal 1-Line Yearly GitHub Contribution Graph (52 Weeks) ============ */
 function initGitHubPulse() {
   const textEl = document.getElementById('githubPulseText');
   const sparkEl = document.getElementById('githubSparkline');
   if (!textEl || !sparkEl) return;
 
-  const CACHE_KEY = 'jgr_gh_pulse_v2';
+  const CACHE_KEY = 'jgr_gh_year_v1';
   const CACHE_TTL = 15 * 60 * 1000;
-  const DAYS = 28;
+  const WEEKS = 52;
 
-  const dayKey = (d) => d.toISOString().slice(0, 10);
-
-  const renderGraph = (countsMap) => {
+  const renderGraph = (weeks) => {
     sparkEl.innerHTML = '';
-    const today = new Date();
-    const days = [];
-    let maxVal = 1;
+    const list = Array.isArray(weeks) && weeks.length === WEEKS
+      ? weeks
+      : Array.from({ length: WEEKS }, () => ({ count: 0, label: 'No data' }));
+    const maxVal = Math.max(1, ...list.map((w) => w.count));
 
-    for (let i = DAYS - 1; i >= 0; i--) {
-      const d = new Date(today);
-      d.setDate(today.getDate() - i);
-      const key = dayKey(d);
-      const count = countsMap ? (countsMap[key] || 0) : 0;
-      if (count > maxVal) maxVal = count;
-      days.push({ key, count, label: d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) });
-    }
-
-    days.forEach(({ label, count }) => {
+    list.forEach(({ count, label }) => {
       const cell = document.createElement('span');
       let lvl = 0;
       if (count > 0) {
         const ratio = count / maxVal;
-        lvl = ratio >= 0.75 ? 4 : ratio >= 0.45 ? 3 : ratio >= 0.2 ? 2 : 1;
+        lvl = ratio >= 0.72 ? 4 : ratio >= 0.42 ? 3 : ratio >= 0.18 ? 2 : 1;
       }
       cell.className = 'gh-cell' + (lvl ? ` lvl-${lvl}` : '');
       cell.title = `${label}: ${count} contribution${count === 1 ? '' : 's'}`;
@@ -1814,13 +1804,12 @@ function initGitHubPulse() {
 
   const renderPulse = (data) => {
     if (!data) return;
-    if (data.repos) {
-      textEl.innerHTML = `GITHUB // <strong>${Number(data.repos)} REPOS</strong> · 28D ACTIVITY`;
+    if (typeof data.total === 'number') {
+      textEl.innerHTML = `GITHUB // <strong>${data.total} CONTRIBUTIONS</strong> · 1Y`;
     }
-    renderGraph(data.days || {});
+    renderGraph(data.weeks);
   };
 
-  // Render empty 28-day baseline immediately so layout never shifts
   renderGraph(null);
 
   try {
@@ -1834,27 +1823,29 @@ function initGitHubPulse() {
   const fetchPulse = async () => {
     if (!navigator.onLine) return;
     try {
-      const [userRes, evRes] = await Promise.all([
-        fetch('https://api.github.com/users/cyber-jabez'),
-        fetch('https://api.github.com/users/cyber-jabez/events/public?per_page=100')
-      ]);
-      if (!userRes.ok) return;
-      const user = await userRes.json();
-      const days = {};
-      if (evRes.ok) {
-        const events = await evRes.json();
-        if (Array.isArray(events)) {
-          events.forEach((ev) => {
-            if (!ev || !ev.created_at) return;
-            const k = ev.created_at.slice(0, 10);
-            const weight = (ev.type === 'PushEvent' && ev.payload && Array.isArray(ev.payload.commits))
-              ? Math.max(1, ev.payload.commits.length)
-              : 1;
-            days[k] = (days[k] || 0) + weight;
-          });
-        }
+      const res = await fetch('https://github-contributions-api.jogruber.de/v4/cyber-jabez?y=last');
+      if (!res.ok) return;
+      const json = await res.json();
+      const contribs = Array.isArray(json.contributions) ? json.contributions : [];
+      if (!contribs.length) return;
+
+      // Group last 364 days into 52 weekly cells
+      const slice = contribs.slice(-WEEKS * 7);
+      const weeks = [];
+      const fmt = (iso) => new Date(iso + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      for (let i = 0; i < slice.length; i += 7) {
+        const chunk = slice.slice(i, i + 7);
+        const count = chunk.reduce((sum, d) => sum + (d.count || 0), 0);
+        const label = chunk.length > 1 ? `${fmt(chunk[0].date)} – ${fmt(chunk[chunk.length - 1].date)}` : fmt(chunk[0].date);
+        weeks.push({ count, label });
       }
-      const data = { repos: user.public_repos, days };
+      while (weeks.length < WEEKS) weeks.unshift({ count: 0, label: 'No data' });
+
+      const total = (json.total && typeof json.total.lastYear === 'number')
+        ? json.total.lastYear
+        : weeks.reduce((s, w) => s + w.count, 0);
+
+      const data = { total, weeks: weeks.slice(-WEEKS) };
       renderPulse(data);
       try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data })); } catch {}
     } catch {}

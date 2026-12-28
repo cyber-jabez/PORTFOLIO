@@ -6410,15 +6410,15 @@ body {
 .gh-sparkline {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
+  gap: 2.5px;
   margin-left: auto;
   flex-shrink: 0;
 }
 
 .gh-cell {
-  width: 9px;
-  height: 9px;
-  border-radius: 2px;
+  width: 7px;
+  height: 7px;
+  border-radius: 1.5px;
   background: rgba(244, 243, 240, 0.08);
   border: 1px solid rgba(244, 243, 240, 0.06);
   transition: transform 0.15s ease, background-color 0.2s ease;
@@ -6498,14 +6498,16 @@ body {
 
   .gh-sparkline {
     order: 3;
+    display: grid;
+    grid-template-columns: repeat(52, minmax(0, 1fr));
     width: 100%;
     margin-left: 0;
-    justify-content: space-between;
     gap: 2px;
   }
 
   .gh-cell {
-    width: 8px;
-    height: 8px;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
   }
 }
