@@ -1772,39 +1772,56 @@ function initUxUtilities() {
   });
 }
 
-/* ============ Minimal 1-Line Live GitHub Pulse ============ */
+/* ============ Minimal 1-Line Live GitHub Contribution Graph ============ */
 function initGitHubPulse() {
   const textEl = document.getElementById('githubPulseText');
-  if (!textEl) return;
+  const sparkEl = document.getElementById('githubSparkline');
+  if (!textEl || !sparkEl) return;
 
-  const CACHE_KEY = 'jgr_gh_pulse_v1';
+  const CACHE_KEY = 'jgr_gh_pulse_v2';
   const CACHE_TTL = 15 * 60 * 1000;
+  const DAYS = 28;
 
-  const timeAgo = (iso) => {
-    const diffSec = Math.max(1, Math.floor((Date.now() - new Date(iso).getTime()) / 1000));
-    if (diffSec < 60) return 'just now';
-    const m = Math.floor(diffSec / 60);
-    if (m < 60) return `${m}m ago`;
-    const h = Math.floor(m / 60);
-    if (h < 24) return `${h}h ago`;
-    const d = Math.floor(h / 24);
-    return `${d}d ago`;
+  const dayKey = (d) => d.toISOString().slice(0, 10);
+
+  const renderGraph = (countsMap) => {
+    sparkEl.innerHTML = '';
+    const today = new Date();
+    const days = [];
+    let maxVal = 1;
+
+    for (let i = DAYS - 1; i >= 0; i--) {
+      const d = new Date(today);
+      d.setDate(today.getDate() - i);
+      const key = dayKey(d);
+      const count = countsMap ? (countsMap[key] || 0) : 0;
+      if (count > maxVal) maxVal = count;
+      days.push({ key, count, label: d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) });
+    }
+
+    days.forEach(({ label, count }) => {
+      const cell = document.createElement('span');
+      let lvl = 0;
+      if (count > 0) {
+        const ratio = count / maxVal;
+        lvl = ratio >= 0.75 ? 4 : ratio >= 0.45 ? 3 : ratio >= 0.2 ? 2 : 1;
+      }
+      cell.className = 'gh-cell' + (lvl ? ` lvl-${lvl}` : '');
+      cell.title = `${label}: ${count} contribution${count === 1 ? '' : 's'}`;
+      sparkEl.appendChild(cell);
+    });
   };
-
-  const escapeHtml = (str) => String(str).replace(/[&<>"']/g, (c) => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-  }[c]));
 
   const renderPulse = (data) => {
-    if (!data || !data.repos) return;
-    const parts = [`GITHUB // <strong>${Number(data.repos)} PUBLIC REPOS</strong>`];
-    if (data.lastRepo && data.lastAt) {
-      const shortRepo = escapeHtml(data.lastRepo.replace(/^cyber-jabez\//, ''));
-      const repoUrl = `https://github.com/${encodeURIComponent('cyber-jabez')}/${encodeURIComponent(data.lastRepo.replace(/^cyber-jabez\//, ''))}`;
-      parts.push(`LAST PUSH <strong>${escapeHtml(timeAgo(data.lastAt))}</strong> (<a href="${repoUrl}" target="_blank" rel="noopener noreferrer">${shortRepo}</a>)`);
+    if (!data) return;
+    if (data.repos) {
+      textEl.innerHTML = `GITHUB // <strong>${Number(data.repos)} REPOS</strong> · 28D ACTIVITY`;
     }
-    textEl.innerHTML = parts.join(' · ');
+    renderGraph(data.days || {});
   };
+
+  // Render empty 28-day baseline immediately so layout never shifts
+  renderGraph(null);
 
   try {
     const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
@@ -1819,21 +1836,25 @@ function initGitHubPulse() {
     try {
       const [userRes, evRes] = await Promise.all([
         fetch('https://api.github.com/users/cyber-jabez'),
-        fetch('https://api.github.com/users/cyber-jabez/events/public?per_page=10')
+        fetch('https://api.github.com/users/cyber-jabez/events/public?per_page=100')
       ]);
       if (!userRes.ok) return;
       const user = await userRes.json();
-      let lastRepo = null;
-      let lastAt = null;
+      const days = {};
       if (evRes.ok) {
         const events = await evRes.json();
-        const push = Array.isArray(events) && (events.find((e) => e.type === 'PushEvent') || events[0]);
-        if (push && push.repo) {
-          lastRepo = push.repo.name;
-          lastAt = push.created_at;
+        if (Array.isArray(events)) {
+          events.forEach((ev) => {
+            if (!ev || !ev.created_at) return;
+            const k = ev.created_at.slice(0, 10);
+            const weight = (ev.type === 'PushEvent' && ev.payload && Array.isArray(ev.payload.commits))
+              ? Math.max(1, ev.payload.commits.length)
+              : 1;
+            days[k] = (days[k] || 0) + weight;
+          });
         }
       }
-      const data = { repos: user.public_repos, lastRepo, lastAt };
+      const data = { repos: user.public_repos, days };
       renderPulse(data);
       try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data })); } catch {}
     } catch {}
