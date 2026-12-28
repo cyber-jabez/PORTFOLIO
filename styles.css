@@ -2029,15 +2029,29 @@ section {
 }
 
 .secplus-badge-frame {
+  position: relative;
   width: 150px;
   min-height: 270px;
-  background: #FFFFFF;
+  background: linear-gradient(110deg, #f3f4f6 20%, #ffffff 42%, #f3f4f6 64%);
+  background-size: 200% 100%;
+  animation: credlyShimmer 1.8s ease-in-out infinite;
   border-radius: 6px;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+}
+
+.secplus-badge-frame iframe {
+  position: relative;
+  z-index: 1;
+  background: #FFFFFF;
+}
+
+@keyframes credlyShimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
 }
 
 .cert-row-featured .cert-name {

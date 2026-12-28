@@ -83,23 +83,24 @@ function pageIntro() {
     return;
   }
 
-  const tl = gsap.timeline({ delay: 0.08 });
-  tl.from('header', { y: -26, opacity: 0, duration: 0.6, ease: 'power3.out' }, 0);
+  const tl = gsap.timeline({ delay: 0.06 });
+  tl.from('header', { y: -20, opacity: 0, duration: 0.72, ease: 'power3.out' }, 0);
 
   document.querySelectorAll('#hero .eyebrow').forEach(el => {
-    tl.from(el, { y: 18, opacity: 0, duration: 0.5, ease: 'power3.out' }, 0.12);
+    tl.from(el, { y: 16, opacity: 0, duration: 0.65, ease: 'power3.out' }, 0.12);
   });
 
-  // Hero name: subtle upward settle without hiding LCP text at opacity: 0
+  // Hero name: natural editorial settle while keeping LCP text visible
   tl.fromTo('.hero-name .word-mask span',
-    { y: 12 },
-    { y: 0, opacity: 1, duration: 0.65, ease: 'power3.out', stagger: 0.1 },
-    0.05
+    { y: 24 },
+    { y: 0, opacity: 1, duration: 0.88, ease: 'power3.out', stagger: 0.14 },
+    0.16
   );
 
-  tl.from('#hero .hero-role', { y: 16, opacity: 0, duration: 0.6, ease: 'power3.out' }, '-=0.45')
-    .from('.hero-actions .btn', { y: 14, opacity: 0, duration: 0.45, stagger: 0.08, ease: 'power3.out' }, '-=0.35')
-    .from('.scroll-cue', { opacity: 0, duration: 0.6 }, '-=0.2');
+  tl.from('#hero .hero-tagline', { y: 16, opacity: 0, duration: 0.65, ease: 'power3.out' }, 0.42)
+    .from('#hero .hero-role', { y: 14, opacity: 0, duration: 0.65, ease: 'power3.out' }, 0.5)
+    .from('.hero-actions .btn', { y: 14, opacity: 0, duration: 0.55, stagger: 0.09, ease: 'power3.out' }, 0.58)
+    .from('.scroll-cue', { opacity: 0, duration: 0.65, ease: 'power2.out' }, 0.75);
 }
 
 /* ============ Section 03: Horizontal Pinned Projects Reel ============ */
@@ -1570,11 +1571,11 @@ function initPreloader(onComplete) {
     });
 
     exitTl
-      .to(content, { opacity: 0, y: -12, duration: 0.16, ease: 'power2.in' })
-      .to(preloader, { yPercent: -100, duration: 0.36, ease: 'power4.inOut' }, '-=0.04')
+      .to(content, { opacity: 0, y: -14, duration: 0.24, ease: 'power2.in' })
+      .to(preloader, { yPercent: -100, duration: 0.56, ease: 'power3.inOut' }, '-=0.06')
       .add(() => {
         if (onComplete) onComplete();
-      }, '-=0.14');
+      }, '-=0.2');
   };
 
   // Skip instantly on click or keyboard press
@@ -1592,14 +1593,14 @@ function initPreloader(onComplete) {
 
   if (shield) {
     introTl.fromTo(shield,
-      { scale: 0.88, opacity: 0 },
-      { scale: 1, opacity: 1, duration: 0.22, ease: 'back.out(1.4)' }
+      { scale: 0.86, opacity: 0 },
+      { scale: 1, opacity: 1, duration: 0.42, ease: 'back.out(1.4)' }
     );
   }
 
   introTl.to(progressObj, {
     value: 100,
-    duration: 0.32,
+    duration: 0.68,
     ease: 'power2.inOut',
     onUpdate: () => {
       const val = Math.round(progressObj.value);
@@ -1616,12 +1617,12 @@ function initPreloader(onComplete) {
       }
     },
     onComplete: () => {
-      setTimeout(dismiss, 30);
+      setTimeout(dismiss, 90);
     }
-  }, '-=0.1');
+  }, '-=0.12');
 
-  // Failsafe auto-dismiss after 0.42s
-  setTimeout(dismiss, 420);
+  // Failsafe auto-dismiss after 1.25s
+  setTimeout(dismiss, 1250);
 }
 
 /* ============ Service Worker Registration (Offline Resilience) ============ */

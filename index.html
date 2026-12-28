@@ -184,7 +184,7 @@
   <noscript>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,600;9..144,900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   </noscript>
-  <link rel="stylesheet" href="styles.css?v=7.8">
+  <link rel="stylesheet" href="styles.css?v=7.9">
   <link rel="stylesheet" href="monolith.css?v=1.6">
   <script type="importmap">
     {
@@ -1209,12 +1209,10 @@
   <script defer src="theme.js?v=1.6"></script>
   <script defer src="terminal.js?v=2.3"></script>
   <script defer src="contextMenu.js?v=1.2"></script>
-  <script defer src="main.js?v=6.4"></script>
+  <script defer src="main.js?v=6.5"></script>
   <script type="module" src="src/scene/MonolithScene.js?v=1.6"></script>
   <script>
     (function () {
-      var target = document.getElementById('certifications');
-      if (!target) return;
       var loaded = false;
       function loadCredly() {
         if (loaded) return;
@@ -1224,16 +1222,14 @@
         s.async = true;
         document.body.appendChild(s);
       }
-      if ('IntersectionObserver' in window) {
-        var obs = new IntersectionObserver(function (entries) {
-          if (entries.some(function (e) { return e.isIntersecting; })) {
-            loadCredly();
-            obs.disconnect();
-          }
-        }, { rootMargin: '600px 0px' });
-        obs.observe(target);
+      if (document.readyState === 'complete') {
+        if ('requestIdleCallback' in window) requestIdleCallback(loadCredly, { timeout: 1200 });
+        else setTimeout(loadCredly, 400);
       } else {
-        window.addEventListener('load', loadCredly);
+        window.addEventListener('load', function () {
+          if ('requestIdleCallback' in window) requestIdleCallback(loadCredly, { timeout: 1200 });
+          else setTimeout(loadCredly, 400);
+        }, { once: true });
       }
     })();
   </script>
