@@ -65,21 +65,36 @@ function normalizeTheme(t) {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let activeTheme = normalizeTheme(document.documentElement.getAttribute('data-theme'));
 
+  function triggerNoWebglNotice() {
+    document.documentElement.classList.add('no-webgl');
+    const n = document.getElementById('noWebglNotice');
+    if (n) n.hidden = false;
+    mount.classList.add('mono-fallback');
+  }
+
   let renderer;
   try {
     const test = document.createElement('canvas');
-    if (!(test.getContext('webgl2') || test.getContext('webgl'))) {
-      mount.classList.add('mono-fallback');
+    if (!(test.getContext('webgl2') || test.getContext('webgl') || test.getContext('experimental-webgl'))) {
+      triggerNoWebglNotice();
       return;
     }
-    renderer = new THREE.WebGLRenderer({
-      antialias: true,
-      alpha: true,
-      powerPreference: 'high-performance'
-    });
+    try {
+      renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        alpha: true,
+        powerPreference: 'high-performance'
+      });
+    } catch (primaryErr) {
+      console.warn('[Monolith] Primary WebGLRenderer failed, retrying safe context:', primaryErr);
+      renderer = new THREE.WebGLRenderer({
+        antialias: false,
+        alpha: true
+      });
+    }
   } catch (err) {
     console.warn('[Monolith] WebGL unavailable:', err);
-    mount.classList.add('mono-fallback');
+    triggerNoWebglNotice();
     return;
   }
 
@@ -422,14 +437,26 @@ function normalizeTheme(t) {
 
   const updateScroll = () => {
     const heroH = Math.max(window.innerHeight, heroEl ? heroEl.offsetHeight : window.innerHeight);
-    const y = window.scrollY;
+    const y = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
     const isNarrow = window.innerWidth <= 640;
     const fadeStart = heroH * 0.05;
     const fadeEnd = heroH * (isNarrow ? 0.44 : 0.52);
     targetScrollT = Math.max(0, Math.min(1, y / Math.max(1, fadeEnd)));
     targetCanvasOpacity = 1 - smoothstep01((y - fadeStart) / Math.max(1, fadeEnd - fadeStart));
+    if (reduceMotion || isPaused || !rafId) {
+      scrollT = targetScrollT;
+      canvasOpacity = targetCanvasOpacity;
+      if (revealed) {
+        renderer.domElement.style.opacity = canvasOpacity.toFixed(3);
+        renderer.domElement.style.visibility = canvasOpacity <= 0.001 ? 'hidden' : 'visible';
+        if (canvasOpacity > 0.001) renderFrame(0);
+      }
+    }
   };
   window.addEventListener('scroll', updateScroll, { passive: true });
+  if (window.lenis && typeof window.lenis.on === 'function') {
+    window.lenis.on('scroll', updateScroll);
+  }
   updateScroll();
   canvasOpacity = targetCanvasOpacity;
 
@@ -459,6 +486,7 @@ function normalizeTheme(t) {
 
     if (revealed) {
       renderer.domElement.style.opacity = canvasOpacity.toFixed(3);
+      renderer.domElement.style.visibility = canvasOpacity <= 0.001 ? 'hidden' : 'visible';
     }
 
     // Zero GPU work once smoothly melted into the plain luxury gradient below #profile
@@ -511,6 +539,7 @@ function normalizeTheme(t) {
     revealed = true;
     renderer.domElement.style.transition = 'none';
     renderer.domElement.style.opacity = targetCanvasOpacity.toFixed(3);
+    renderer.domElement.style.visibility = targetCanvasOpacity <= 0.001 ? 'hidden' : 'visible';
   });
   if (!reduceMotion) {
     rafId = requestAnimationFrame(loop);
@@ -533,12 +562,21 @@ function normalizeTheme(t) {
   };
   } // end bootScene
 
+  const safeBootScene = () => {
+    try {
+      bootScene();
+    } catch (err) {
+      console.warn('[Monolith] Scene boot failed:', err);
+      triggerNoWebglNotice();
+    }
+  };
+
   const startAfterLoad = () => {
     setTimeout(() => {
       if ('requestIdleCallback' in window) {
-        requestIdleCallback(() => bootScene(), { timeout: 600 });
+        requestIdleCallback(safeBootScene, { timeout: 600 });
       } else {
-        bootScene();
+        safeBootScene();
       }
     }, 1350);
   };

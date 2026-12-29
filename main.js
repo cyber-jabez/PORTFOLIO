@@ -390,16 +390,27 @@ function initSectionPinning() {
     );
   }
 
-  // 7. Certifications: Sleek credential illumination (100% finished on entrance)
+  // 7. Certifications: Failsafe reveal (never gets stuck at opacity: 0 on any device)
   const certs = document.getElementById('certifications');
   if (certs) {
-    gsap.fromTo('#certifications .cert-row',
-      { x: -20, opacity: 0 },
-      {
-        x: 0, opacity: 1, duration: 0.5, stagger: 0.04, ease: 'power2.out',
-        scrollTrigger: { trigger: '#certifications', start: 'top 78%', once: true }
-      }
-    );
+    const certRows = certs.querySelectorAll('.cert-row');
+    const revealCerts = () => {
+      gsap.fromTo(certRows,
+        { x: -14, opacity: 0.2 },
+        { x: 0, opacity: 1, duration: 0.45, stagger: 0.035, ease: 'power2.out', overwrite: 'auto' }
+      );
+    };
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          revealCerts();
+          obs.disconnect();
+        }
+      }, { rootMargin: '160px 0px' });
+      obs.observe(certs);
+    } else {
+      certRows.forEach((r) => { r.style.opacity = '1'; });
+    }
   }
 
   // 8. Contact: Full entrance illumination
@@ -482,10 +493,21 @@ function initMobileSectionAnimations() {
     scrollTrigger: { trigger: '#skills', start: 'top 88%', once: true }
   });
 
-  gsap.from('#certifications .cert-row', {
-    x: -16, opacity: 0, duration: 0.45, stagger: 0.03, ease: 'power2.out',
-    scrollTrigger: { trigger: '#certifications', start: 'top 88%', once: true }
-  });
+  const certRowsMobile = document.querySelectorAll('#certifications .cert-row');
+  if (certRowsMobile.length) {
+    if ('IntersectionObserver' in window) {
+      const certSection = document.getElementById('certifications');
+      const obs = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          gsap.to(certRowsMobile, { x: 0, opacity: 1, duration: 0.4, stagger: 0.03, ease: 'power2.out', overwrite: 'auto' });
+          obs.disconnect();
+        }
+      }, { rootMargin: '160px 0px' });
+      if (certSection) obs.observe(certSection);
+    } else {
+      certRowsMobile.forEach((r) => { r.style.opacity = '1'; });
+    }
+  }
 
   gsap.from('#contact .contact-cell', {
     y: 24, opacity: 0, duration: 0.5, stagger: 0.1, ease: 'power3.out',
@@ -534,7 +556,6 @@ function initScrollUI() {
 
 /* ============ Follow-Scroll SVG Line ============ */
 function initLinePath() {
-  if (window.innerWidth <= 1000) return;
   const path = document.getElementById('scrollLinePath');
   if (!path) return;
   const len = path.getTotalLength();

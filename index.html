@@ -184,7 +184,7 @@
   <noscript>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,600;9..144,900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   </noscript>
-  <link rel="stylesheet" href="styles.css?v=8.1">
+  <link rel="stylesheet" href="styles.css?v=8.5">
   <link rel="stylesheet" href="monolith.css?v=1.6">
   <script type="importmap">
     {
@@ -376,6 +376,27 @@
     <!-- ===== HERO (FLOATING UNIVERSE) ===== -->
     <section id="hero">
       <div id="floatingUniverseMount" aria-hidden="true"></div>
+      <div id="noWebglNotice" class="no-webgl-notice" role="alert" hidden>
+        <p class="no-webgl-kicker">WEBGL UNAVAILABLE</p>
+        <h1 class="no-webgl-title">Your browser does not support WebGL.</h1>
+        <p class="no-webgl-desc">Use another browser with WebGL support to view this portfolio.</p>
+      </div>
+      <script>
+        (function () {
+          try {
+            var c = document.createElement('canvas');
+            if (!(c.getContext('webgl2') || c.getContext('webgl') || c.getContext('experimental-webgl'))) {
+              document.documentElement.classList.add('no-webgl');
+              var n = document.getElementById('noWebglNotice');
+              if (n) n.hidden = false;
+            }
+          } catch (e) {
+            document.documentElement.classList.add('no-webgl');
+            var n = document.getElementById('noWebglNotice');
+            if (n) n.hidden = false;
+          }
+        })();
+      </script>
       <div class="hero-inner">
         <div class="eyebrow">
           <span class="dot" aria-hidden="true"></span>
@@ -1209,8 +1230,8 @@
   <script defer src="theme.js?v=1.6"></script>
   <script defer src="terminal.js?v=2.3"></script>
   <script defer src="contextMenu.js?v=1.2"></script>
-  <script defer src="main.js?v=7.1"></script>
-  <script type="module" src="src/scene/MonolithScene.js?v=1.7"></script>
+  <script defer src="main.js?v=7.4"></script>
+  <script type="module" src="src/scene/MonolithScene.js?v=1.9"></script>
   <script>
     (function () {
       var loaded = false;
