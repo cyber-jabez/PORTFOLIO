@@ -6527,3 +6527,14 @@ body {
     aspect-ratio: 1 / 1;
   }
 }
+
+/* Remove decorative status/pulse dots across navbar, hero, cards, and footer */
+.time-widget-pulse,
+#hero .eyebrow .dot,
+.secplus-dot,
+.gh-pulse-dot,
+.pill-dot,
+.status-indicator,
+.minimal-error-eyebrow .status-indicator {
+  display: none !important;
+}
