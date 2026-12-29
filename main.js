@@ -6,9 +6,9 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 let lenis = null;
 if (!reduceMotion && typeof Lenis !== 'undefined') {
   lenis = new Lenis({
-    lerp: 0.042, // Heavy, viscous luxury inertia & smooth deceleration
-    wheelMultiplier: 0.78, // Deliberate physical resistance per wheel notch
-    touchMultiplier: 0.95,
+    lerp: 0.028, // Deep, weighty physical inertia & long viscous deceleration
+    wheelMultiplier: 0.58, // Heavy resistance per scroll tick
+    touchMultiplier: 0.78,
     smoothWheel: true,
     syncTouch: false,
     infinite: false,
@@ -29,7 +29,7 @@ function scrollToSection(target, offset = 0) {
   if (lenis) {
     lenis.scrollTo(target, {
       offset: offset,
-      duration: 1.65,
+      duration: 2.05,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t))
     });
   } else {
