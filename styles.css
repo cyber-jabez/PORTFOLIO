@@ -2661,11 +2661,11 @@ footer {
 .giant-name {
   position: relative;
   z-index: 1;
-  font-family: var(--sans);
+  font-family: var(--display);
   font-weight: 900;
   font-size: clamp(2.8rem, 8.8vw, 11rem);
   line-height: 1.05;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.03em;
   text-transform: none;
   white-space: nowrap;
   display: inline-flex;
