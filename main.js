@@ -6,13 +6,20 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 let lenis = null;
 if (!reduceMotion && typeof Lenis !== 'undefined') {
   lenis = new Lenis({
-    lerp: 0.028, // Deep, weighty physical inertia & long viscous deceleration
-    wheelMultiplier: 0.58, // Heavy resistance per scroll tick
-    touchMultiplier: 0.78,
+    lerp: 0.032, // Heavy, viscous inertia
+    wheelMultiplier: 0.62, // Controlled physical resistance
+    touchMultiplier: 0.8,
     smoothWheel: true,
     syncTouch: false,
     infinite: false,
-    autoResize: true
+    autoResize: true,
+    // Cap max scroll impulse per wheel/trackpad event so fast flicks never rocket past sections
+    virtualScroll: (e) => {
+      const MAX_IMPULSE = 95;
+      if (e.deltaY > MAX_IMPULSE) e.deltaY = MAX_IMPULSE;
+      else if (e.deltaY < -MAX_IMPULSE) e.deltaY = -MAX_IMPULSE;
+      return true;
+    }
   });
 
   lenis.on('scroll', ScrollTrigger.update);
