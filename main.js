@@ -844,6 +844,34 @@ function getGrainientConfig(theme) {
   return currentTheme === 'light' ? GRAINIENT_LIGHT_CONFIG : GRAINIENT_DARK_CONFIG;
 }
 
+
+/* ============ Hero Scene Controller (Contour Lines vs Still Motion) ============ */
+function initHeroSceneController() {
+  const STORAGE_KEY = 'portfolio-hero-scene';
+  const normalizeMode = (m) => (m === 'ocean' ? 'ocean' : 'contour');
+
+  let currentMode = normalizeMode(document.documentElement.getAttribute('data-hero-scene'));
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved === 'ocean' || saved === 'contour') currentMode = saved;
+  } catch (e) {}
+
+  document.documentElement.setAttribute('data-hero-scene', currentMode);
+
+  window.PortfolioHeroScene = {
+    getMode: () => currentMode,
+    setMode: (nextMode) => {
+      const mode = normalizeMode(nextMode);
+      if (mode === currentMode) return mode;
+      currentMode = mode;
+      try { localStorage.setItem(STORAGE_KEY, mode); } catch (e) {}
+      document.documentElement.setAttribute('data-hero-scene', mode);
+      window.dispatchEvent(new CustomEvent('heroscenechange', { detail: { mode } }));
+      return mode;
+    }
+  };
+}
+
 /* ============ Hero Right-Side 2D Silk Contour Ribbons ============ */
 function initHeroContourArt() {
   const canvas = document.getElementById('heroContourCanvas');
@@ -972,6 +1000,8 @@ function initHeroContourArt() {
   let lastTime = performance.now();
   let rafId = null;
   let inView = true;
+  let isSceneActive = document.documentElement.getAttribute('data-hero-scene') !== 'ocean';
+  let pauseTimer = null;
 
   const drawFrame = (dt) => {
     elapsed += dt;
@@ -1060,7 +1090,7 @@ function initHeroContourArt() {
   };
 
   const loop = (now) => {
-    if (!inView || document.hidden || window.innerWidth <= 900) {
+    if (!inView || document.hidden || window.innerWidth <= 900 || !isSceneActive) {
       rafId = null;
       return;
     }
@@ -1072,10 +1102,10 @@ function initHeroContourArt() {
 
   const syncLoop = () => {
     if (reduceMotion) {
-      drawFrame(0);
+      if (isSceneActive) drawFrame(0);
       return;
     }
-    if (inView && !document.hidden && window.innerWidth > 900) {
+    if (inView && !document.hidden && window.innerWidth > 900 && isSceneActive) {
       if (!rafId) {
         lastTime = performance.now();
         rafId = requestAnimationFrame(loop);
@@ -1085,6 +1115,21 @@ function initHeroContourArt() {
       rafId = null;
     }
   };
+
+  window.addEventListener('heroscenechange', (e) => {
+    clearTimeout(pauseTimer);
+    const mode = e?.detail?.mode || document.documentElement.getAttribute('data-hero-scene');
+    if (mode !== 'ocean') {
+      isSceneActive = true;
+      resize();
+      syncLoop();
+    } else {
+      pauseTimer = setTimeout(() => {
+        isSceneActive = false;
+        syncLoop();
+      }, 950);
+    }
+  });
 
   if ('IntersectionObserver' in window) {
     new IntersectionObserver((entries) => {
@@ -2191,6 +2236,7 @@ function boot() {
   const main = document.querySelector('main');
   if (main) gsap.set(main, { opacity: 1 });
 
+  initHeroSceneController();
   initHeroGrainient();
   initHeroContourArt();
   initNav();

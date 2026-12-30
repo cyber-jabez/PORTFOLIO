@@ -200,6 +200,20 @@
             <span class="ctx-label">Secret Purple Theme</span>
             <span class="ctx-key">Ctrl+Shift+A</span>
           </button>
+          <button type="button" class="ctx-item" data-action="hero-scene" data-target="contour" role="menuitem">
+            <span class="ctx-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2 5 0"/><path d="M2 17c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2 5 0"/><path d="M2 7c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2 5 0"/></svg>
+            </span>
+            <span class="ctx-label">Hero: Contour Lines</span>
+            <span class="ctx-key" id="ctxHeroContourBadge">Active</span>
+          </button>
+          <button type="button" class="ctx-item" data-action="hero-scene" data-target="ocean" role="menuitem">
+            <span class="ctx-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 14c2.2-1.8 4.4-1.8 6.6 0s4.4 1.8 6.6 0 4.4-1.8 6.8 0"/><path d="M2 19c2.2-1.8 4.4-1.8 6.6 0s4.4 1.8 6.6 0 4.4-1.8 6.8 0"/><circle cx="17" cy="7" r="2"/></svg>
+            </span>
+            <span class="ctx-label">Hero: Still Motion</span>
+            <span class="ctx-key" id="ctxHeroOceanBadge">Select</span>
+          </button>
           <button type="button" class="ctx-item" data-action="back-top" role="menuitem">
             <span class="ctx-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
@@ -297,6 +311,12 @@
       themeLabel.textContent = currentTheme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode';
     }
 
+    const heroMode = document.documentElement.getAttribute('data-hero-scene') === 'ocean' ? 'ocean' : 'contour';
+    const contourBadge = menuEl.querySelector('#ctxHeroContourBadge');
+    const oceanBadge = menuEl.querySelector('#ctxHeroOceanBadge');
+    if (contourBadge) contourBadge.textContent = heroMode === 'contour' ? 'Active' : 'Select';
+    if (oceanBadge) oceanBadge.textContent = heroMode === 'ocean' ? 'Active' : 'Select';
+
     // Reset active index
     activeIndex = -1;
     updateItemFocus();
@@ -384,6 +404,19 @@
         closeContextMenu();
         if (window.PortfolioTheme && typeof window.PortfolioTheme.togglePurple === 'function') {
           window.PortfolioTheme.togglePurple();
+        }
+        break;
+
+      case 'hero-scene':
+        closeContextMenu();
+        if (target === 'contour' || target === 'ocean') {
+          if (window.PortfolioHeroScene && typeof window.PortfolioHeroScene.setMode === 'function') {
+            window.PortfolioHeroScene.setMode(target);
+          } else {
+            try { localStorage.setItem('portfolio-hero-scene', target); } catch (e) {}
+            document.documentElement.setAttribute('data-hero-scene', target);
+          }
+          showHUDToast(target === 'ocean' ? 'HERO // STILL MOTION' : 'HERO // CONTOUR LINES', 'info');
         }
         break;
 

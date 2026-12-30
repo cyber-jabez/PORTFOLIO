@@ -3774,7 +3774,7 @@ body.loading-lock {
   -webkit-user-select: none;
   transform: translate(-50%, -50%);
   will-change: transform, width, height, opacity;
-  z-index: 10001;
+  z-index: 9999999;
   transition: width 0.22s cubic-bezier(0.16, 1, 0.3, 1),
               height 0.22s cubic-bezier(0.16, 1, 0.3, 1),
               background-color 0.2s ease,
@@ -3827,7 +3827,9 @@ body.loading-lock {
   body.has-custom-cursor input[type="submit"],
   body.has-custom-cursor input[type="button"],
   body.has-custom-cursor select,
-  body.has-custom-cursor summary {
+  body.has-custom-cursor summary,
+  body.has-custom-cursor .cyber-context-menu,
+  body.has-custom-cursor .cyber-context-menu * {
     cursor: none !important;
   }
 
