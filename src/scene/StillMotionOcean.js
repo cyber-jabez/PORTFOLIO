@@ -9,13 +9,13 @@ const THEME_PALETTES = {
   dark: {
     bg: 0x080808,
     deep: 0x050507,
-    mid: 0x202329,
-    skyHorizon: 0x42464f,
-    skyZenith: 0x0a0a0c,
+    mid: 0x3b404a,
+    skyHorizon: 0x7c828e,
+    skyZenith: 0x09090b,
     highlight: 0xf5f5f5,
     scarlet: 0xd71920,
-    mistDensity: 0.0165,
-    exposure: 1.18
+    mistDensity: 0.0155,
+    exposure: 1.32
   },
   light: {
     bg: 0xf4f4f2,
@@ -31,13 +31,13 @@ const THEME_PALETTES = {
   purple: {
     bg: 0x07050d,
     deep: 0x06040c,
-    mid: 0x251d3a,
-    skyHorizon: 0x4b3d69,
-    skyZenith: 0x090612,
-    highlight: 0xf2edff,
+    mid: 0x423564,
+    skyHorizon: 0x7e68b0,
+    skyZenith: 0x07050d,
+    highlight: 0xf5f0ff,
     scarlet: 0xd71920,
-    mistDensity: 0.0165,
-    exposure: 1.2
+    mistDensity: 0.0155,
+    exposure: 1.34
   }
 };
 
@@ -268,8 +268,8 @@ const OCEAN_FRAGMENT_SHADER = /* glsl */ `
 
     // Dual-lobe specular: crisp silver crest glints + soft satin sheen
     float NdotH = max(dot(N, H), 0.0);
-    float specTight = pow(NdotH, 160.0) * 1.15 * detailFade;
-    float specBroad = pow(NdotH, 20.0) * 0.28;
+    float specTight = pow(NdotH, 120.0) * 1.45 * detailFade;
+    float specBroad = pow(NdotH, 16.0) * 0.42;
 
     // Sky reflection gradient
     vec3 R = reflect(-V, N);
@@ -377,8 +377,8 @@ const OCEAN_FRAGMENT_SHADER = /* glsl */ `
       const w = window.innerWidth;
       const s = Math.max(0, Math.min(1, scrollProgress || 0));
       if (w <= 640) {
-        camera.position.set(0, 2.55 + s * 0.45, 11.8);
-        camera.lookAt(0, 0.25 - s * 0.35, -34);
+        camera.position.set(0, 3.15 + s * 0.45, 11.2);
+        camera.lookAt(0, -1.85 - s * 0.35, -34);
       } else if (w <= 960) {
         camera.position.set(-1.1, 2.4 + s * 0.5, 11.6);
         camera.lookAt(2.2, 0.3 - s * 0.4, -34);

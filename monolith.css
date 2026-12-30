@@ -407,18 +407,27 @@ html[data-hero-scene="ocean"] .hero-ocean-wrap {
 }
 
 @media (max-width: 640px) {
+  .hero-ocean-wrap {
+    opacity: 0.92;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 88%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 88%, transparent 100%);
+  }
+
   #hero {
-    min-height: 84svh !important;
-    justify-content: center !important;
-    padding: clamp(96px, 14vh, 128px) 18px max(28px, env(safe-area-inset-bottom)) !important;
+    min-height: 100svh !important;
+    min-height: 100dvh !important;
+    justify-content: flex-end !important;
+    padding: max(76px, 10svh) clamp(14px, 4vw, 22px) max(20px, env(safe-area-inset-bottom)) !important;
     box-sizing: border-box;
   }
 
   #hero .hero-inner {
     position: relative;
     z-index: 3;
+    width: 100%;
     max-width: 100%;
-    padding: 18px 16px 16px;
+    margin-top: auto;
+    padding: clamp(14px, 3.6vw, 18px) clamp(14px, 4vw, 18px) clamp(14px, 3.6vw, 16px);
     border-radius: 18px;
     overflow: hidden;
     background: linear-gradient(155deg, rgba(255, 255, 255, 0.08) 0%, rgba(10, 10, 14, 0.34) 45%, rgba(6, 6, 8, 0.22) 100%);

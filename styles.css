@@ -248,16 +248,9 @@ html.lenis body {
 
 @media (max-width:768px) {
 
-  #scanTrack {
-    display: none !important;
-  }
-
+  #scanTrack,
   #lineLayer {
-    opacity: 0.36;
-  }
-
-  #lineLayer svg {
-    right: -28%;
+    display: none !important;
   }
 }
 

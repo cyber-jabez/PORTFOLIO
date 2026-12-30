@@ -556,6 +556,7 @@ function initScrollUI() {
 
 /* ============ Follow-Scroll SVG Line ============ */
 function initLinePath() {
+  if (window.innerWidth <= 768) return;
   const path = document.getElementById('scrollLinePath');
   if (!path) return;
   const len = path.getTotalLength();
