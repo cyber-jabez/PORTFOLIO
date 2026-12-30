@@ -311,7 +311,7 @@
       themeLabel.textContent = currentTheme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode';
     }
 
-    const heroMode = document.documentElement.getAttribute('data-hero-scene') === 'ocean' ? 'ocean' : 'contour';
+    const heroMode = document.documentElement.getAttribute('data-hero-scene') === 'contour' ? 'contour' : 'ocean';
     const contourBadge = menuEl.querySelector('#ctxHeroContourBadge');
     const oceanBadge = menuEl.querySelector('#ctxHeroOceanBadge');
     if (contourBadge) contourBadge.textContent = heroMode === 'contour' ? 'Active' : 'Select';

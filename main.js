@@ -848,7 +848,7 @@ function getGrainientConfig(theme) {
 /* ============ Hero Scene Controller (Contour Lines vs Still Motion) ============ */
 function initHeroSceneController() {
   const STORAGE_KEY = 'portfolio-hero-scene';
-  const normalizeMode = (m) => (m === 'ocean' ? 'ocean' : 'contour');
+  const normalizeMode = (m) => (m === 'contour' ? 'contour' : 'ocean');
 
   let currentMode = normalizeMode(document.documentElement.getAttribute('data-hero-scene'));
   try {
@@ -1000,7 +1000,7 @@ function initHeroContourArt() {
   let lastTime = performance.now();
   let rafId = null;
   let inView = true;
-  let isSceneActive = document.documentElement.getAttribute('data-hero-scene') !== 'ocean';
+  let isSceneActive = document.documentElement.getAttribute('data-hero-scene') === 'contour';
   let pauseTimer = null;
 
   const drawFrame = (dt) => {

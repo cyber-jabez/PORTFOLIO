@@ -12,14 +12,14 @@
   const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   /**
-   * Get the initial theme: saved user preference in localStorage, defaulting to dark
+   * Get the initial theme: saved user preference in localStorage, defaulting to light
    */
   function getPreferredTheme() {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved === 'light' || saved === 'dark') return saved;
     } catch (e) {}
-    return 'dark';
+    return 'light';
   }
 
   /**
