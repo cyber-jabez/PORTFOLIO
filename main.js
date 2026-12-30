@@ -844,6 +844,259 @@ function getGrainientConfig(theme) {
   return currentTheme === 'light' ? GRAINIENT_LIGHT_CONFIG : GRAINIENT_DARK_CONFIG;
 }
 
+/* ============ Hero Right-Side 2D Silk Contour Ribbons ============ */
+function initHeroContourArt() {
+  const canvas = document.getElementById('heroContourCanvas');
+  const hero = document.getElementById('hero');
+  if (!canvas || !hero) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const parseColor = (raw, fallback) => {
+    const val = (raw || '').trim();
+    if (val.startsWith('#')) {
+      const hex = val.slice(1);
+      if (hex.length === 3) {
+        return {
+          r: parseInt(hex[0] + hex[0], 16),
+          g: parseInt(hex[1] + hex[1], 16),
+          b: parseInt(hex[2] + hex[2], 16)
+        };
+      }
+      if (hex.length >= 6) {
+        return {
+          r: parseInt(hex.slice(0, 2), 16),
+          g: parseInt(hex.slice(2, 4), 16),
+          b: parseInt(hex.slice(4, 6), 16)
+        };
+      }
+    }
+    const m = val.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/i);
+    if (m) return { r: +m[1], g: +m[2], b: +m[3] };
+    return fallback;
+  };
+
+  let palette = {
+    ink: { r: 244, g: 243, b: 240 },
+    accent: { r: 217, g: 56, b: 44 },
+    isLight: false
+  };
+
+  const refreshPalette = () => {
+    const cs = getComputedStyle(document.documentElement);
+    const theme = document.documentElement.getAttribute('data-theme') || 'dark';
+    const ink = parseColor(cs.getPropertyValue('--ink'), { r: 244, g: 243, b: 240 });
+    const accentVar = theme === 'purple' ? '--scarlet' : '--accent-red';
+    const accent = parseColor(cs.getPropertyValue(accentVar), { r: 217, g: 56, b: 44 });
+    palette = { ink, accent, isLight: theme === 'light' };
+  };
+  refreshPalette();
+
+  window.addEventListener('themechange', refreshPalette);
+  new MutationObserver(refreshPalette).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme']
+  });
+
+  let w = 0, h = 0, dpr = 1;
+  const resize = () => {
+    const rect = canvas.getBoundingClientRect();
+    w = Math.max(1, rect.width);
+    h = Math.max(1, rect.height);
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+
+  let ptrX = w * 0.72, ptrY = h * 0.48;
+  let targetX = w * 0.72, targetY = h * 0.48;
+  let hover = 0, targetHover = 0;
+  let isDragging = false;
+  let lastDragPulse = 0;
+  const ripples = [];
+
+  const spawnRipple = (x, y, amp = 18) => {
+    ripples.push({ x, y, r: 0, speed: 240, maxR: Math.max(w, h) * 0.65, amp });
+    if (ripples.length > 5) ripples.shift();
+  };
+
+  const toLocal = (e) => {
+    const rect = canvas.getBoundingClientRect();
+    return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+  };
+
+  hero.addEventListener('pointerenter', (e) => {
+    const p = toLocal(e);
+    targetX = p.x;
+    targetY = p.y;
+    targetHover = 1;
+  });
+
+  hero.addEventListener('pointermove', (e) => {
+    const p = toLocal(e);
+    targetX = p.x;
+    targetY = p.y;
+    targetHover = 1;
+    if (isDragging) {
+      const now = performance.now();
+      if (now - lastDragPulse > 120) {
+        spawnRipple(p.x, p.y, 12);
+        lastDragPulse = now;
+      }
+    }
+  }, { passive: true });
+
+  hero.addEventListener('pointerleave', () => {
+    targetHover = 0;
+    isDragging = false;
+  });
+
+  hero.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('a, button')) return;
+    const p = toLocal(e);
+    isDragging = true;
+    targetX = p.x;
+    targetY = p.y;
+    targetHover = 1;
+    spawnRipple(p.x, p.y, 20);
+  });
+
+  window.addEventListener('pointerup', () => { isDragging = false; });
+
+  const RIBBONS = 18;
+  const STEPS = 84;
+  let elapsed = 0;
+  let lastTime = performance.now();
+  let rafId = null;
+  let inView = true;
+
+  const drawFrame = (dt) => {
+    elapsed += dt;
+    ptrX += (targetX - ptrX) * Math.min(1, dt * 6.5);
+    ptrY += (targetY - ptrY) * Math.min(1, dt * 6.5);
+    hover += (targetHover - hover) * Math.min(1, dt * 5);
+
+    for (let i = ripples.length - 1; i >= 0; i--) {
+      const rp = ripples[i];
+      rp.r += rp.speed * dt;
+      if (rp.r > rp.maxR) ripples.splice(i, 1);
+    }
+
+    ctx.clearRect(0, 0, w, h);
+
+    const { ink, accent, isLight } = palette;
+    const baseAlpha = isLight ? 0.14 : 0.17;
+    const spreadY = h * 0.56;
+    const topY = (h - spreadY) * 0.52;
+
+    for (let i = 0; i < RIBBONS; i++) {
+      const t = i / (RIBBONS - 1);
+      const yBase = topY + t * spreadY;
+      const centerWeight = 1 - Math.abs(t - 0.5) * 1.35;
+      const phase = i * 0.24;
+
+      let crestEnergy = 0;
+      const xs = new Float32Array(STEPS + 1);
+      const ys = new Float32Array(STEPS + 1);
+
+      for (let s = 0; s <= STEPS; s++) {
+        const u = s / STEPS;
+        const x = u * w;
+
+        const sweep = Math.sin(u * 2.6 - 0.6) * 42;
+        const w1 = Math.sin(u * 4.4 + elapsed * 0.58 + phase) * 26;
+        const w2 = Math.cos(u * 7.8 - elapsed * 0.36 + phase * 1.2) * 11;
+        let y = yBase + sweep + (w1 + w2) * (0.45 + Math.max(0, centerWeight) * 0.55);
+
+        if (hover > 0.004) {
+          const dx = x - ptrX;
+          const dy = y - ptrY;
+          const distSq = dx * dx + dy * dy;
+          const radius = 175;
+          const inf = Math.exp(-distSq / (radius * radius)) * hover;
+          const smoothDir = dy / Math.sqrt(distSq + 3600);
+          const harmonicBend = Math.cos((dx / radius) * Math.PI * 0.85) * 16;
+          y += smoothDir * inf * 46 + harmonicBend * inf;
+          crestEnergy = Math.max(crestEnergy, inf * 0.85);
+        }
+
+        for (let rIdx = 0; rIdx < ripples.length; rIdx++) {
+          const rp = ripples[rIdx];
+          const dx = x - rp.x;
+          const dy = y - rp.y;
+          const dist = Math.hypot(dx, dy);
+          const band = Math.exp(-Math.pow((dist - rp.r) / 52, 2));
+          const fade = Math.max(0, 1 - rp.r / rp.maxR);
+          const wave = Math.sin((dist - rp.r) * 0.11) * band * fade * rp.amp;
+          y += wave;
+          crestEnergy = Math.max(crestEnergy, band * fade * 0.75);
+        }
+
+        xs[s] = x;
+        ys[s] = y;
+      }
+
+      const mix = Math.min(1, crestEnergy * 0.85);
+      const r = Math.round(ink.r + (accent.r - ink.r) * mix);
+      const g = Math.round(ink.g + (accent.g - ink.g) * mix);
+      const b = Math.round(ink.b + (accent.b - ink.b) * mix);
+      const alpha = Math.min(0.68, baseAlpha * (0.4 + Math.max(0, centerWeight) * 0.75) + mix * 0.28);
+
+      ctx.beginPath();
+      ctx.moveTo(xs[0], ys[0]);
+      for (let s = 1; s < STEPS; s++) {
+        const mx = (xs[s] + xs[s + 1]) * 0.5;
+        const my = (ys[s] + ys[s + 1]) * 0.5;
+        ctx.quadraticCurveTo(xs[s], ys[s], mx, my);
+      }
+      ctx.lineTo(xs[STEPS], ys[STEPS]);
+      ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`;
+      ctx.lineWidth = 0.8 + mix * 0.65;
+      ctx.stroke();
+    }
+  };
+
+  const loop = (now) => {
+    if (!inView || document.hidden || window.innerWidth <= 900) {
+      rafId = null;
+      return;
+    }
+    const dt = Math.min(0.05, (now - lastTime) / 1000);
+    lastTime = now;
+    drawFrame(dt);
+    rafId = requestAnimationFrame(loop);
+  };
+
+  const syncLoop = () => {
+    if (reduceMotion) {
+      drawFrame(0);
+      return;
+    }
+    if (inView && !document.hidden && window.innerWidth > 900) {
+      if (!rafId) {
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(loop);
+      }
+    } else if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  };
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((entries) => {
+      inView = entries[0]?.isIntersecting ?? true;
+      syncLoop();
+    }, { threshold: 0.01 }).observe(hero);
+  }
+  document.addEventListener('visibilitychange', syncLoop);
+  window.addEventListener('resize', syncLoop, { passive: true });
+  syncLoop();
+}
+
 function initHeroGrainient() {
   const container = document.getElementById('heroGrainient');
   if (!container) return null;
@@ -1939,6 +2192,7 @@ function boot() {
   if (main) gsap.set(main, { opacity: 1 });
 
   initHeroGrainient();
+  initHeroContourArt();
   initNav();
   initScrollUI();
   initLinePath();

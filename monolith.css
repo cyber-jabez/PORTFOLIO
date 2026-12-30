@@ -184,6 +184,45 @@ footer {
   border: none !important;
 }
 
+@media (min-width: 901px) {
+  #hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  #hero .scroll-cue {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+.hero-contour-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent 6%, rgba(0, 0, 0, 0.16) 36%, rgba(0, 0, 0, 0.92) 66%, rgba(0, 0, 0, 0.55) 92%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent 6%, rgba(0, 0, 0, 0.16) 36%, rgba(0, 0, 0, 0.92) 66%, rgba(0, 0, 0, 0.55) 92%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  mask-composite: intersect;
+}
+
+#heroContourCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
 #hero .hero-inner {
   position: relative;
   z-index: 3;
@@ -283,6 +322,10 @@ footer {
 
 /* Responsive Tablet & Mobile */
 @media (max-width: 900px) {
+  .hero-contour-wrap {
+    display: none !important;
+  }
+
   #hero {
     justify-content: center;
     padding-top: clamp(96px, 14vh, 132px) !important;

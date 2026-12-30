@@ -185,7 +185,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,600;9..144,900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   </noscript>
   <link rel="stylesheet" href="styles.css?v=8.6">
-  <link rel="stylesheet" href="monolith.css?v=1.8">
+  <link rel="stylesheet" href="monolith.css?v=2.0">
   <script>
     (function () { try { var t = localStorage.getItem('portfolio-theme'); var theme = (t === 'light' || t === 'dark') ? t : 'dark'; document.documentElement.setAttribute('data-theme', theme); document.documentElement.style.colorScheme = theme; } catch (e) { } })();
   </script>
@@ -396,6 +396,9 @@
           </a>
           <a href="#contact" class="btn ghost">Contact Me</a>
         </div>
+      </div>
+      <div class="hero-contour-wrap" aria-hidden="true">
+        <canvas id="heroContourCanvas"></canvas>
       </div>
       <a href="#profile" class="scroll-cue" aria-label="Scroll to Profile section">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
@@ -1200,7 +1203,7 @@
   <script defer src="theme.js?v=1.6"></script>
   <script defer src="terminal.js?v=2.3"></script>
   <script defer src="contextMenu.js?v=1.2"></script>
-  <script defer src="main.js?v=7.4"></script>
+  <script defer src="main.js?v=7.6"></script>
   <script>
     (function () {
       var loaded = false;
