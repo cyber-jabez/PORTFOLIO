@@ -226,7 +226,7 @@ html.lenis body {
 #lineLayer {
   position: fixed;
   inset: 0;
-  z-index: 2;
+  z-index: 1;
   pointer-events: none;
   overflow: hidden;
   opacity: 0.55;
@@ -238,6 +238,7 @@ html.lenis body {
   right: -10%;
   height: 140vh;
   width: auto;
+  filter: blur(2.5px);
 }
 
 #lineLayer path {
@@ -6666,4 +6667,232 @@ body {
   margin-top: 4px;
   padding: 6px 10px 4px;
   color: var(--faint);
+}
+
+/* ==========================================================================
+   Minimalist Swiss Editorial Terminal Override (Dark / Light / Purple)
+   ========================================================================== */
+.cyber-terminal-backdrop {
+  background: rgba(6, 6, 8, 0.72) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+}
+
+[data-theme="light"] .cyber-terminal-backdrop {
+  background: rgba(244, 244, 242, 0.72) !important;
+}
+
+[data-theme="purple"] .cyber-terminal-backdrop {
+  background: rgba(7, 5, 13, 0.74) !important;
+}
+
+.cyber-terminal-window {
+  background: rgba(12, 13, 17, 0.88) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 12px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 24px 64px rgba(0, 0, 0, 0.55) !important;
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+}
+
+[data-theme="light"] .cyber-terminal-window {
+  background: rgba(255, 255, 255, 0.90) !important;
+  border: 1px solid rgba(11, 12, 14, 0.12) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 24px 64px rgba(11, 12, 14, 0.14) !important;
+}
+
+[data-theme="purple"] .cyber-terminal-window {
+  background: rgba(14, 10, 24, 0.90) !important;
+  border: 1px solid rgba(196, 168, 255, 0.18) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(233, 213, 255, 0.1),
+    0 24px 64px rgba(7, 5, 13, 0.65) !important;
+}
+
+.cyber-terminal-header,
+.cyber-terminal-footer,
+[data-theme="light"] .cyber-terminal-header,
+[data-theme="light"] .cyber-terminal-footer,
+[data-theme="purple"] .cyber-terminal-header,
+[data-theme="purple"] .cyber-terminal-footer {
+  background: transparent !important;
+  border-color: var(--line) !important;
+  color: var(--dim) !important;
+}
+
+.cyber-terminal-dot {
+  width: 10px;
+  height: 10px;
+  background: var(--line) !important;
+  transition: background-color 0.16s ease, transform 0.14s ease;
+}
+
+.cyber-terminal-dot.dot-close:hover {
+  background: var(--accent-red, var(--scarlet)) !important;
+}
+
+.cyber-terminal-dot.dot-min:hover,
+.cyber-terminal-dot.dot-max:hover {
+  background: var(--dim) !important;
+}
+
+.cyber-terminal-title,
+.cyber-term-title-text,
+[data-theme="light"] .cyber-term-title-text,
+[data-theme="purple"] .cyber-term-title-text {
+  color: var(--dim) !important;
+  letter-spacing: 0.08em;
+}
+
+.cyber-term-icon,
+[data-theme="light"] .cyber-term-icon,
+[data-theme="purple"] .cyber-term-icon {
+  color: var(--ink) !important;
+}
+
+.cyber-terminal-badge {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--dim) !important;
+  font-weight: 500;
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  padding: 2px 8px;
+}
+
+.cyber-badge-dot {
+  display: none !important;
+}
+
+.cyber-terminal-body,
+[data-theme="light"] .cyber-terminal-body,
+[data-theme="purple"] .cyber-terminal-body {
+  background: transparent !important;
+  color: var(--ink) !important;
+}
+
+.cyber-terminal-body::-webkit-scrollbar-thumb,
+[data-theme="light"] .cyber-terminal-body::-webkit-scrollbar-thumb,
+[data-theme="purple"] .cyber-terminal-body::-webkit-scrollbar-thumb {
+  background: var(--line) !important;
+}
+
+.cyber-terminal-body::-webkit-scrollbar-thumb:hover,
+[data-theme="light"] .cyber-terminal-body::-webkit-scrollbar-thumb:hover,
+[data-theme="purple"] .cyber-terminal-body::-webkit-scrollbar-thumb:hover {
+  background: var(--dim) !important;
+}
+
+.cyber-term-banner {
+  border-bottom: 1px solid var(--line) !important;
+}
+
+.cyber-ascii-art,
+[data-theme="light"] .cyber-ascii-art,
+[data-theme="purple"] .cyber-ascii-art {
+  color: var(--ink) !important;
+  opacity: 0.9;
+}
+
+.cyber-term-meta,
+.cyber-term-welcome,
+[data-theme="light"] .cyber-term-meta,
+[data-theme="light"] .cyber-term-welcome,
+[data-theme="purple"] .cyber-term-meta,
+[data-theme="purple"] .cyber-term-welcome {
+  color: var(--dim) !important;
+}
+
+.cyber-term-meta strong {
+  color: var(--ink) !important;
+  font-weight: 600;
+}
+
+.term-highlight,
+[data-theme="light"] .cyber-term-welcome .term-highlight,
+[data-theme="purple"] .cyber-term-welcome .term-highlight {
+  color: var(--ink) !important;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+
+.term-err,
+.cyber-output-block.output-error {
+  color: var(--accent-red, var(--scarlet)) !important;
+}
+
+.cyber-prompt .prompt-user,
+[data-theme="light"] .cyber-prompt .prompt-user,
+[data-theme="purple"] .cyber-prompt .prompt-user {
+  color: var(--ink) !important;
+}
+
+.cyber-prompt .prompt-at,
+.cyber-prompt .prompt-host,
+[data-theme="light"] .cyber-prompt .prompt-at,
+[data-theme="light"] .cyber-prompt .prompt-host,
+[data-theme="purple"] .cyber-prompt .prompt-at,
+[data-theme="purple"] .cyber-prompt .prompt-host {
+  color: var(--dim) !important;
+}
+
+.cyber-prompt .prompt-path,
+[data-theme="light"] .cyber-prompt .prompt-path,
+[data-theme="purple"] .cyber-prompt .prompt-path {
+  color: var(--scarlet) !important;
+}
+
+.cyber-prompt .prompt-char,
+.cyber-command-echo,
+.cyber-terminal-input,
+[data-theme="light"] .cyber-terminal-input,
+[data-theme="purple"] .cyber-terminal-input {
+  color: var(--ink) !important;
+  caret-color: var(--ink) !important;
+}
+
+.cyber-help-table,
+.whoami-card,
+.cyber-sysinfo-box {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 8px !important;
+}
+
+.cyber-help-header,
+.sysinfo-header {
+  color: var(--dim) !important;
+  border-bottom-color: var(--line) !important;
+  font-weight: 600;
+}
+
+.cyber-help-row .cmd-name,
+.ls-dir {
+  color: var(--ink) !important;
+}
+
+.cyber-help-row .cmd-desc,
+.ls-file,
+.ls-row code,
+.matrix-text {
+  color: var(--dim) !important;
+}
+
+.cat-content {
+  background: var(--bg-card) !important;
+  border-left: 2px solid var(--accent-red, var(--scarlet)) !important;
+  color: var(--ink) !important;
+}
+
+.cyber-terminal-footer kbd,
+[data-theme="light"] .cyber-terminal-footer kbd,
+[data-theme="purple"] .cyber-terminal-footer kbd {
+  background: transparent !important;
+  border: 1px solid var(--line) !important;
+  color: var(--dim) !important;
 }
